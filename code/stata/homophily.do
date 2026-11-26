@@ -662,7 +662,7 @@ if r(N) == 0 {
 
 display ""
 
-log using "stata_homophily_results.txt", replace text
+log using "output/stata_homophily_results.txt", replace text
 
 * ═══════════════════════════════════════════════════════════════════════════════
 * TABLE 3: MATCH WIN — LOGIT (Main specification)
@@ -1847,5 +1847,5 @@ display "Section 8 complete: Partner selection, own-rank/field-composition specs
 log close
 
 display ""
-display "All sections complete. Results saved to stata_homophily_results.txt"
+display "All sections complete. Results saved to output/stata_homophily_results.txt"
 

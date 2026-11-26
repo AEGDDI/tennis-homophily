@@ -8,7 +8,7 @@ Tries (in order):
   3. Playwright               – pip install playwright && playwright install chromium
   4. weasyprint               – pip install weasyprint  (needs GTK on Windows)
 
-Run from the project root:  python to_pdf.py
+Run from the project root:  python code/to_pdf.py
 """
 import base64
 import re
@@ -17,9 +17,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).parent.resolve()
-HTML = ROOT / "report.html"
-PDF  = ROOT / "report.pdf"
+ROOT = Path(__file__).resolve().parents[1]
+HTML = ROOT / "output" / "report.html"
+PDF  = ROOT / "output" / "report.pdf"
 
 # ── Inline local images as base64 data URIs ────────────────────────────────────
 def inline_images(html_text: str, base_dir: Path) -> str:

@@ -2,8 +2,10 @@ import nbformat
 from nbclient import NotebookClient
 import os
 
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 def run_nb(rel_path, cwd=None):
-    nb_path = os.path.abspath(rel_path)
+    nb_path = os.path.join(root, rel_path)
     if cwd is None:
         cwd = os.path.dirname(nb_path)
     with open(nb_path, encoding="utf-8") as f:
@@ -15,7 +17,6 @@ def run_nb(rel_path, cwd=None):
         nbformat.write(nb, f)
     print(f"Done: {rel_path}")
 
-root = os.getcwd()
 
 run_nb("code/merging/merge_matches.ipynb",  cwd=os.path.join(root, "code", "merging"))
 run_nb("code/cleaning/matches_doubles.ipynb", cwd=os.path.join(root, "code", "cleaning"))

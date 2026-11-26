@@ -1,2 +1,21 @@
 __pycache__/
 *.pyc
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.loc
+*.soc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.nav
+*.snm
+*.bak
+overleaf/*.log
+
+# tool logs
+geckodriver.log

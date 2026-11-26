@@ -4,14 +4,19 @@
 Any change to the regression models MUST update all four files atomically:
 
 1. **`code/analysis/homophily.ipynb`** — re-execute the relevant cells after editing
-2. **`homophily.do`** — keep in sync with the notebook (same spec, same controls, same FE)
-3. **`report.html`** — update every affected table with new AME values, SEs, p-values, N
-4. **`report.pdf`** — regenerate from report.html using:
+2. **`code/stata/homophily.do`** — keep in sync with the notebook (same spec, same controls, same FE)
+3. **`output/report.html`** — update every affected table with new AME values, SEs, p-values, N
+4. **`output/report.pdf`** — regenerate from report.html using:
    ```
-   msedge.exe --headless --print-to-pdf="C:/Users/aldi/AppData/Local/Temp/report_out.pdf" \
-     "file:///c:/Users/aldi/Documents/GitHub/tennis-homophily/report.html"
-   cp report_out.pdf report.pdf
+   msedge.exe --headless --print-to-pdf="<TEMP>/report_out.pdf" \
+     "file:///<repo>/output/report.html"
+   cp <TEMP>/report_out.pdf output/report.pdf
    ```
+   (or `python code/to_pdf.py`, which tries Edge first)
+
+(Folder layout reorganized 2026-11-26: `homophily.do` → `code/stata/`, `report.*` and
+`stata_homophily_results.txt` → `output/`, notebook figures → `output/figures/`, posters →
+`presentations/`, emails/notes → `docs/`. Older entries below refer to these files by bare name.)
 
 Never update one file without updating the others. After any model change, run a three-way comparison (Stata / notebook / report) before declaring done.
 
@@ -299,8 +304,11 @@ Hofstede robustness) is moved to the end.
 ## Key file locations
 - Data (GS panel): `data/atp/team_gs_panel.csv`
 - Data (tiebreak panel): `data/atp/tiebreak_panel.csv`
-- Stata results: `stata_homophily_results.txt`
-- Report: `report.html` → `report.pdf`
+- Stata do-file: `code/stata/homophily.do` (writes its log to `output/stata_homophily_results.txt`)
+- Stata results: `output/stata_homophily_results.txt`
+- Report: `output/report.html` → `output/report.pdf`
+- Notebook figures: `output/figures/` (plus `overleaf/plot/homophily_nationality_only.png` for the paper)
+- Paper: `overleaf/main.tex`, `overleaf/reference.bib`; slides/posters in `presentations/`
 
 ## Notebook execution
 ```bash
