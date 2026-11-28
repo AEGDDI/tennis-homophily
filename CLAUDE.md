@@ -306,7 +306,12 @@ Hofstede robustness) is moved to the end.
 - Data (tiebreak panel): `data/atp/tiebreak_panel.csv`
 - Stata do-file: `code/stata/homophily.do` (writes its log to `output/stata_homophily_results.txt`)
 - Stata results: `output/stata_homophily_results.txt`
-- Report: `output/report.html` → `output/report.pdf`
+- Report: `output/report.html` → `output/report.pdf`. **Restructured 2026-11-28 to follow
+  `overleaf/main.tex`**: sections 2, 4.1–4.4, 5.1–5.2, Appendices A/B/C, then "D. Additional
+  checks (not in the paper)" (player FE, age, Hofstede). Table numbers are the paper's printed
+  numbers (Table 4 = surfaces, Table 5 = tiebreaks, Tables 6–7 = experience, 10–14 = App. A,
+  15 = App. B, 16 = App. C) — not the notebook's internal labels (Table 5/6a/6b). Column 3 is
+  `prox1` everywhere. Keep this order when adding tables.
 - Notebook figures: `output/figures/` (plus `overleaf/plot/homophily_nationality_only.png` for the paper)
 - Paper: `overleaf/main.tex`, `overleaf/reference.bib`; slides/posters in `presentations/`
 

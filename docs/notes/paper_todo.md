@@ -55,6 +55,12 @@ Lingqing presents it at the workshop (30 Nov); move to main text depending on fe
       and that such affinity-based collaboration reduces investment success."
 - [ ] Introduction and conclusion still repeat parts of earlier drafts.
 - [ ] Blue highlighting: remove in the final pass (Lingqing wants changes marked in blue until then).
+- [ ] Small number mismatches with the notebook (found when rebuilding `output/report.html`):
+      Table 5 (tiebreaks) top-100 singles, col. 2: paper −0.0646, notebook −0.0647;
+      Table 7 (experience gap) exp_gap_dm main effect, col. 2: paper −0.0045, notebook −0.0046.
+- [ ] Tables 6 and 13 (A6) show an "exp_mean_dm (main)" row (0.0041*, 0.0002, 0.0007) that the
+      notebook does not print — check where these numbers come from, or print them in the
+      notebook's Table 6a cell.
 
 ## 5. Replication
 

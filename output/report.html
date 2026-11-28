@@ -45,42 +45,39 @@
 
 <h1>Cultural Homophily in Grand Slam Doubles</h1>
 <p class="subtitle">
-  Part 1: ATP Men's Grand Slam Doubles only, 2018–2025 (Olympics excluded throughout —
-  reported separately in Part 2 once this analysis is finalized) &nbsp;·&nbsp;
-  Regression sample: 3,728 team-obs
-  (complete ranking, nationality/language for all 4 players; years since turning pro imputed to 1 for rookies)
+  Regression report for the paper <em>Cultural Similarity and Performance of Self-Organised Teams:
+  Evidence from Professional Doubles Tennis</em> (<code>overleaf/main.tex</code>) &nbsp;·&nbsp;
+  ATP men's Grand Slam doubles, 2018–2025 (Olympics excluded) &nbsp;·&nbsp; 1,864 matches,
+  3,728 team-obs &nbsp;·&nbsp; every regression table is generated from the executed
+  <code>code/analysis/homophily.ipynb</code>
 </p>
 
-<!-- ══════════════════════════════════════════════════════════════════════════ -->
-<h2>1. Data and Measures</h2>
+<h2>How this report maps to the paper</h2>
 <p>
-  Three culture measures capture teammate similarity, all binary (0/1), built from the CEPII
-  gravity dataset's country-pair language indicators.
-  <strong>Same nationality</strong> is shared citizenship.
-  <strong>Same official language</strong> is CEPII's <code>comlang_off</code> (shared official/
-  national language). <strong>Language proximity</strong> is CEPII's <code>comlang_ethno</code>
-  (shared widely-spoken ethnic/native language — a language spoken as a mother tongue by at
-  least 9% of the population in both countries), confirmed binary directly against the raw
-  data (only {0,1} values present). It differs from same-language only in using ethnic/spoken-
-  language overlap rather than official designation, so the two can diverge when a country's
-  official language differs from its most widely spoken native language. Shares reported
-  elsewhere in this report (e.g. "56.8%") are the <em>share</em> of observations with
-  ling_prox=1, not an average distance — this is not a continuous closeness score.
+  Sections and table numbers follow the paper. Section 1 (Introduction) and Section 3 (Theory
+  and Hypotheses) have no tables and are not reproduced. Robustness specifications that the
+  paper mentions only in the text are shown directly under the table they belong to; checks that
+  are not in the paper are collected in Section D at the end.
 </p>
-<p>
-  Regressions use a team-level panel with tournament-by-year fixed effects,
-  round fixed effects, and standard errors clustered by match.
-  Controls in all main specifications: team average doubles ranking, opponent average ranking,
-  top-100 singles indicator (either player), team average years since turning pro, demeaned
-  (<em>exp_mean_dm</em>), and its square (<em>exp_mean_dm_sq</em>).
-  Culture measures enter one at a time.
-  Rank gap between teammates was tested as an additional control and is insignificant throughout; it is excluded from all main specifications.
-  Nationality and language data are fully resolved in the pipeline (birthplace fallback, surname lookup,
-  Monaco language correction, and <code>manual_nationality.csv</code>); zero matches are dropped for nationality.
-</p>
+<table>
+  <thead><tr><th>Paper</th><th>Content</th><th>Report section</th></tr></thead>
+  <tbody>
+    <tr><td>Tables 1–2</td><td>Sample; shares of the three similarity measures</td><td>2.1, 2.2</td></tr>
+    <tr><td>Table 3</td><td>Match win</td><td>4.1</td></tr>
+    <tr><td>Table 4</td><td>Results across playing surfaces</td><td>4.2</td></tr>
+    <tr><td>Table 5</td><td>Tiebreak win</td><td>4.3</td></tr>
+    <tr><td>Tables 6–7</td><td>Average professional experience; experience gap</td><td>4.4.1, 4.4.2</td></tr>
+    <tr><td>Tables 8–9</td><td>Cultural sorting; ranking and partner selection</td><td>5.1, 5.2</td></tr>
+    <tr><td>Tables 10–14</td><td>Appendix A: alternative linguistic-proximity measures</td><td>A</td></tr>
+    <tr><td>Table 15</td><td>Appendix B: one randomly selected team per match</td><td>B</td></tr>
+    <tr><td>Table 16</td><td>Appendix C: nationality vs. language</td><td>C</td></tr>
+    <tr><td>—</td><td>Not in the paper: tiebreak-vs-match test, player fixed effects, age, Hofstede</td><td>4.3, D</td></tr>
+  </tbody>
+</table>
 
 <!-- ══════════════════════════════════════════════════════════════════════════ -->
-<h2>2. Observation Breakdown</h2>
+<h2>2. Data</h2>
+<h3>2.1 Empirical setting and sample (paper Table 1)</h3>
 <table>
   <thead>
     <tr><th>Step</th><th>Description</th>
@@ -108,7 +105,7 @@
         tournament year); <em>exp_mean</em> imputed to 1 &mdash; no obs dropped
         <span class="se">(these teams have mean rank ≈211 vs ≈121 for the rest; dropping would create selection bias)</span></td>
         <td class="num">—</td><td class="num">0</td><td class="num">3,728</td></tr>
-    <tr class="bg"><td colspan="2"><strong>→ Grand Slams regression sample (Tables 3–4)</strong></td>
+    <tr class="bg"><td colspan="2"><strong>→ Grand Slams regression sample (Tables 3 and 5)</strong></td>
         <td class="num"><strong>1,864</strong></td><td></td><td class="num"><strong>3,728</strong></td></tr>
   </tbody>
 </table>
@@ -122,15 +119,15 @@
   language lookup table. The remaining 10 could not be reliably retrieved and stay dropped.
 </p>
 <p class="note">
-  Table 4 (tiebreak win): 1,177 standard 7-pt tiebreaks × 2 = 2,354 team-obs (923 unique
+  Table 5 (tiebreak win): 1,177 standard 7-pt tiebreaks × 2 = 2,354 team-obs (923 unique
   matches), covering sets 1–5. Advantage-set deciders with no breaker played (e.g. 8–6) are
   not tiebreaks and are excluded entirely — confirmed by the raw tiebreak-score columns
   being null for all 15 such cases. No genuine 10-point super-tiebreak exists anywhere in
   this dataset, so there is currently no valid robustness spec to add.
 </p>
 
-<!-- ══════════════════════════════════════════════════════════════════════════ -->
-<h2>3. Pressure Outcome Counts</h2>
+<h3>Additional descriptives: tiebreak counts (not in the paper)</h3>
+
 <p>
   Computed on the <strong>same 1,864-match regression sample</strong> used in Tables
   3–6 (not a broader pre-filter set), so every number below reconciles exactly with the
@@ -150,14 +147,15 @@
 </table>
 <p class="note">
   Grand Slams regression sample (N=1,864). Sum of the five set-by-set rows:
-  459 + 471 + 210 + 31 + 6 = <strong>1,177</strong> — this matches Table 4's tiebreak count
+  459 + 471 + 210 + 31 + 6 = <strong>1,177</strong> — this matches Table 5's tiebreak count
   exactly, since both are computed on the identical sample. Advantage-set deciders with no
   breaker played (e.g. 8–6, 16–14) are excluded entirely from every row above — a real
   breaker was never played in those cases, confirmed by the raw tiebreak-score columns being
   null.
 </p>
 
-<h3>3.1 Match Format: Best-of-3 vs. Best-of-5</h3>
+<h3>Additional descriptives: match format (not in the paper)</h3>
+
 <p>
   Wimbledon played men's doubles as <strong>best-of-5 sets in 2018, 2019, 2021, and
   2022</strong> (253 matches played under that rule within the regression sample, of
@@ -180,572 +178,153 @@
   </tbody>
 </table>
 
-<!-- ══════════════════════════════════════════════════════════════════════════ -->
-<h2>4. Regression Results</h2>
+<h3>2.2 Measuring cultural similarity (paper Table 2)</h3>
 <p>
-  Average marginal effects (AME, d<em>P</em>/d<em>x</em>) from logit models. Each column is a separate model.
-  Standard errors in parentheses, clustered by match.
-  FE: tournament × year, round.
-  All specifications include years-since-turning-pro controls (<em>exp_mean_dm</em>, demeaned, and its square).
+  Three measures of cultural similarity between teammates enter the regressions one at a time.
+  <strong>Same nationality</strong> (0/1) is shared nationality.
+  <strong>Same language</strong> (0/1) is a shared official language (CEPII <code>comlang_off</code>).
+  <strong>Linguistic proximity</strong> is continuous on [0,1]: the Ethnologue language-tree
+  measure of Melitz &amp; Toubal (2014, <code>prox1</code>), the measure Békés &amp; Ottaviano (2025)
+  use; same-country pairs are set to 1. Its AME is the effect of a full move from 0 to 1.
+  Appendix A replaces it with the CEPII binary <code>comlang_ethno</code> and two continuous
+  PSW (2024) measures.
+</p>
+<table>
+  <thead><tr><th>Cultural similarity</th><th class="num">Share / mean</th><th class="num">Partnerships</th></tr></thead>
+  <tbody>
+    <tr><td>Same nationality</td><td class="num">42.2%</td><td class="num">821</td></tr>
+    <tr><td>Same language</td><td class="num">56.1%</td><td class="num">1,091</td></tr>
+    <tr><td>Linguistic proximity (mean)</td><td class="num">0.651</td><td class="num">1,945</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  Computed over the 1,945 distinct tournament × partnership pairings with complete ranking data
+  (a partnership is counted once per tournament, however many rounds it plays).
+</p>
+<p>
+  Regressions use a team-level panel (two team-obs per match) with tournament-by-year fixed effects,
+  round fixed effects, and standard errors clustered by match.
+  Controls in all main specifications: team average doubles ranking, opponent average ranking,
+  top-100 singles indicator (either player), team average years since turning pro, demeaned
+  (<em>exp_mean_dm</em>), and its square (<em>exp_mean_dm_sq</em>).
   Culture measures enter one at a time.
+  Rank gap between teammates was tested as an additional control and is insignificant throughout; it is excluded from all main specifications.
+  Nationality and language data are fully resolved in the pipeline (birthplace fallback, surname lookup,
+  Monaco language correction, and <code>manual_nationality.csv</code>); zero matches are dropped for nationality.
 </p>
 
-<!-- Table 3 -->
-<h3>Table 3 — Outcome: Match Win &nbsp;|&nbsp; N = 3,728 team-obs &nbsp;|&nbsp; AME (d<em>P</em>/d<em>x</em>)</h3>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture measure</td>
-        <td class="num">+0.0361<sup>**</sup></td>
-        <td class="num" style="color:blue">+0.0420<sup>***</sup></td>
-        <td class="num">+0.0419<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0164)<br>p=0.028</td>
-        <td class="num" style="color:blue">(0.0157)<br>p=0.007</td>
-        <td class="num">(0.0157)<br>p=0.008</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0042</td><td class="num" style="color:blue">−0.0032</td><td class="num">−0.0024</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0315)<br>p=0.894</td>
-        <td class="num" style="color:blue">(0.0315)<br>p=0.920</td>
-        <td class="num">(0.0315)<br>p=0.940</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0044<sup>***</sup></td>
-        <td class="num">+0.0043<sup>**</sup></td>
-        <td class="num">+0.0042<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0017)<br>p=0.008</td>
-        <td class="num">(0.0017)<br>p=0.010</td>
-        <td class="num">(0.0017)<br>p=0.011</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10.
-  Clustered SE. FE: tournament×year, round.
-  All three culture measures statistically significant at the 5% level (nationality p=0.028, language p=0.003, proximity p=0.008).
-  exp_mean is demeaned (exp_mean_dm = exp_mean − sample mean of 11.93 years since turning pro) and its square is
-  built from the demeaned variable (exp_mean_dm_sq = exp_mean_dm²), applied consistently across every
-  table in this report. This is a pure reparameterization — it leaves the fitted model, the culture
-  AMEs, and every other control's AME unchanged; it only changes what "Team avg. yrs since turning pro" reads
-  as (the marginal effect of tenure evaluated at the sample-mean tenure level rather than at
-  zero tenure). Tenure shows a concave effect: positive linear (p&lt;0.05) at the mean, negative
-  quadratic (p&lt;0.01). Top-100 singles indicator is not significant: within-GS doubles, having a top
-  singles player does not predict match win once ranking and tenure are controlled.
-</p>
-
-<h3>Table 3d — Robustness: Continuous Linguistic Proximity &nbsp;|&nbsp; N = 3,728 team-obs &nbsp;|&nbsp; AME (d<em>P</em>/d<em>x</em>)</h3>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2>4. Empirical Analysis</h2>
 <p>
-  Column (3) of Table 3 measures linguistic proximity as CEPII's binary <code>comlang_ethno</code>
-  indicator. As a robustness check, we replace it with three continuous measures, one at a time,
-  same sample/controls/FE as Table 3: <strong>prox1</strong> (Melitz &amp; Toubal 2014, Ethnologue
-  tree-based — the same source Békés &amp; Ottaviano 2025 use for their own language-similarity
-  variable), plus two independent robustness measures from PSW2024
-  (<a href="https://www.geopoliticaldistance.org/linguistic-distance">geopoliticaldistance.org</a>):
-  an inverted tree-distance index and a cognate/lexical-based proximity index. All three are
-  continuous on [0,1] with complete (100%) coverage on this sample, after the same Monaco
-  fallback rule already used for <code>same_language</code>/<code>ling_prox</code>.
+  Average marginal effects (AME, d<em>P</em>/d<em>x</em>) from logit models unless stated
+  otherwise. Each column is a separate model; standard errors in parentheses, clustered by match.
+  FE: tournament × year and round. Controls: own and opponent average doubles ranking, top-100
+  singles player, team average professional years (demeaned) and its square.
 </p>
+<h3>4.1 Match performance — Table 3: Match win</h3>
 <table>
   <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) prox1</th>
-        <th class="num">(2) PSW tree</th>
-        <th class="num">(3) PSW cognate</th></tr>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
   </thead>
   <tbody>
-    <tr><td>Linguistic proximity (continuous)</td>
-        <td class="num" style="color:blue">+0.0501<sup>**</sup></td>
-        <td class="num">+0.0648<sup>***</sup></td>
-        <td class="num">+0.0719<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num" style="color:blue">(0.0202)<br>p=0.013</td>
-        <td class="num">(0.0231)<br>p=0.005</td>
-        <td class="num">(0.0231)<br>p=0.002</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num" style="color:blue">−0.0031</td><td class="num">−0.0038</td><td class="num">−0.0034</td></tr>
-    <tr class="se"><td></td>
-        <td class="num" style="color:blue">(0.0314)<br>p=0.920</td>
-        <td class="num">(0.0314)<br>p=0.905</td>
-        <td class="num">(0.0315)<br>p=0.914</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num" style="color:blue">+0.0043<sup>***</sup></td>
-        <td class="num">+0.0046<sup>***</sup></td>
-        <td class="num">+0.0047<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num" style="color:blue">(0.0017)<br>p=0.010</td>
-        <td class="num">(0.0017)<br>p=0.006</td>
-        <td class="num">(0.0017)<br>p=0.005</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0361<sup>**</sup></td><td class="num">+0.0420<sup>***</sup></td><td class="num">+0.0501<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0164)</td><td class="num">(0.0157)</td><td class="num">(0.0202)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0042</td><td class="num">−0.0032</td><td class="num">−0.0031</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0315)</td><td class="num">(0.0315)</td><td class="num">(0.0314)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0044<sup>***</sup></td><td class="num">+0.0042<sup>**</sup></td><td class="num">+0.0043<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0017)</td><td class="num">(0.0017)</td><td class="num">(0.0017)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0002)</td><td class="num">(0.0002)</td><td class="num">(0.0002)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.096</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
   </tbody>
 </table>
 <p class="note">
-  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10.
-  Clustered SE. FE: tournament×year, round. AME reported per full-scale (0→1) change in the
-  linguistic-proximity measure, directly comparable to Table 3 column (3)'s binary AME (+0.0419).
-  <span style="color:blue">Per-SD AMEs: prox1 = 0.0195</span>, PSW tree = 0.0225, PSW cognate = 0.0249. All three continuous
-  measures agree with the binary specification — positive, significant <span style="color:blue">at the 1–5% level</span>, and
-  somewhat larger in magnitude (<span style="color:blue">5.0</span>–7.2 percentage points for a full-scale change) — so the
-  Table 3 finding is not an artifact of CEPII's binary threshold rule or specific to one
-  continuous data source.
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. All three measures are positive and significant. Professional years are demeaned at the sample mean (11.93), so their linear AME is evaluated at mean tenure.
 </p>
-
-<h3 style="color:blue">Table 3-NATLANG — Robustness: Disentangling Nationality from Language &nbsp;|&nbsp; N = 3,728 team-obs &nbsp;|&nbsp; AME (d<em>P</em>/d<em>x</em>)</h3>
-<p style="color:blue">
-  Per Lingqing's request (2026-09-02): <code>same_country</code> and <code>same_language</code> are nested
-  in this sample — every same-nationality team-obs also has same-language=1 (confirmed 0
-  same-nationality/different-language team-obs) — so Table 3 alone cannot tell whether the cultural-similarity
-  result is driven by shared nationality specifically or has a broader language/communication component. The
-  two measures define three mutually exclusive, exhaustive categories: <strong>C=0</strong> different
-  nationality &amp; different language (reference), <strong>C=1</strong> different nationality &amp; same
-  language (e.g. Germany/Austria, UK/Australia/US, Spain/Argentina), and <strong>C=2</strong> same
-  nationality &amp; same language. <strong>Updated 2026-10-01:</strong> both dummies are now entered
-  jointly in one logit (same controls/FE/clustering as Table 3):
-  win = δ<sub>1</sub>·1(C=1) + δ<sub>2</sub>·1(C=2) + X′γ + FE.
-  δ<sub>1</sub> = shared language across nationalities; δ<sub>2</sub> = shared nationality + language;
-  δ<sub>2</sub> − δ<sub>1</sub> = additional association with same nationality <em>conditional on</em> same
-  language. This replaces the earlier one-dummy-at-a-time version, which tested C=1 against "everyone else" —
-  a reference group that also contained the same-nationality teams and so biased δ<sub>1</sub> toward zero
-  (+0.0156, p=0.467 there).
-</p>
-<p style="color:blue">
-  <strong>Descriptives (N and raw win rate):</strong> C=0 different nationality &amp; different language:
-  N=1,619, win rate=0.4898. C=1 different nationality &amp; same language: N=575, win rate=0.5565.
-  C=2 same nationality &amp; same language: N=1,534, win rate=0.4896.
-</p>
-<table style="color:blue">
+<h3>4.2 Robustness across competing environments — Table 4: Results across playing surfaces</h3>
+<table>
   <thead>
-    <tr><th style="width:60%">Variable</th>
-        <th class="num">Match win<br><span style="font-weight:normal">reference: C=0</span></th></tr>
+    <tr><th style="width:34%">Variable</th><th class="num">(1a) Nat. grass</th><th class="num">(1b) Nat. clay</th><th class="num">(2a) Lang. grass</th><th class="num">(2b) Lang. clay</th><th class="num">(3a) Prox. grass</th><th class="num">(3b) Prox. clay</th></tr>
   </thead>
   <tbody>
-    <tr><td>δ<sub>1</sub>: Different nationality &amp; same language</td>
-        <td class="num">+0.0353</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0227)<br>p=0.119</td></tr>
-    <tr><td>δ<sub>2</sub>: Same nationality &amp; same language</td>
-        <td class="num">+0.0449<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0173)<br>p=0.010</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p=0.000</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p=0.000</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0036</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0315)<br>p=0.909</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0043<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0017)<br>p=0.010</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr><td><strong>δ<sub>2</sub> − δ<sub>1</sub></strong> (same nationality | same language)</td>
-        <td class="num">+0.0096</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0237)<br>p=0.687</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.097</td></tr>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0395<sup>**</sup></td><td class="num">+0.0351<sup>*</sup></td><td class="num">+0.0392<sup>**</sup></td><td class="num">+0.0442<sup>**</sup></td><td class="num">+0.0541<sup>**</sup></td><td class="num">+0.0486<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0183)</td><td class="num">(0.0189)</td><td class="num">(0.0176)</td><td class="num">(0.0182)</td><td class="num">(0.0224)</td><td class="num">(0.0234)</td></tr>
+    <tr><td>Surface</td><td class="num">+0.0097</td><td class="num">−0.0017</td><td class="num">−0.0043</td><td class="num">+0.0052</td><td class="num">+0.0158</td><td class="num">−0.0028</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0149)</td><td class="num">(0.0142)</td><td class="num">(0.0208)</td><td class="num">(0.0189)</td><td class="num">(0.0308)</td><td class="num">(0.0285)</td></tr>
+    <tr><td>C × Surface</td><td class="num">−0.0169</td><td class="num">+0.0023</td><td class="num">+0.0112</td><td class="num">−0.0094</td><td class="num">−0.0203</td><td class="num">+0.0034</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0376)</td><td class="num">(0.0347)</td><td class="num">(0.0364)</td><td class="num">(0.0340)</td><td class="num">(0.0474)</td><td class="num">(0.0438)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.096</td><td class="num">0.096</td><td class="num">0.096</td><td class="num">0.096</td><td class="num">0.096</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
   </tbody>
 </table>
-<p class="note" style="color:blue">
-  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10.
-  Clustered SE. FE: tournament×year, round. N=3,728. δ<sub>2</sub> − δ<sub>1</sub> tested on the AME scale
-  via the delta method (a Wald test of δ<sub>2</sub> = δ<sub>1</sub> on the logit coefficients gives the same
-  p=0.687). <strong>Key result:</strong> relative to fully mixed teams, same-nationality teams are 4.5 pp more
-  likely to win (p=0.010) and different-nationality/same-language teams 3.5 pp more likely (p=0.119) — about
-  80% of the same-nationality association, but imprecise given only 575 team-obs in that group. The extra
-  association with same nationality conditional on shared language is small and insignificant (+0.0096,
-  p=0.687). The data therefore <strong>cannot separate</strong> a language/communication channel from a broader
-  national channel; if anything, most of the point estimate is shared with same-language, different-nationality
-  teams. Mirrors the notebook cell "4a-0. Robustness: Disentangling Nationality from Language" and
-  <code>homophily.do</code>'s TABLE 3-NATLANG block (N=3,728; same AME/SE/p-values).
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Spec (a): grass (Wimbledon) vs. rest; spec (b): clay (Roland Garros) vs. rest; hard court (Australian and US Open) is in the baseline. Round FE only (no tournament × year FE, which would absorb the surface main effect). No interaction is significant.
 </p>
+<h3>Table 4 robustness (paper text): tournament × year FE restored, interactions only</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0408<sup>*</sup></td><td class="num">+0.0419<sup>*</sup></td><td class="num">+0.0560<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0230)</td><td class="num">(0.0222)</td><td class="num">(0.0284)</td></tr>
+    <tr><td>C × grass</td><td class="num">−0.0181</td><td class="num">+0.0085</td><td class="num">−0.0223</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0405)</td><td class="num">(0.0391)</td><td class="num">(0.0511)</td></tr>
+    <tr><td>C × clay</td><td class="num">−0.0026</td><td class="num">−0.0067</td><td class="num">−0.0028</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0375)</td><td class="num">(0.0367)</td><td class="num">(0.0472)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0042</td><td class="num">−0.0031</td><td class="num">−0.0031</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0315)</td><td class="num">(0.0315)</td><td class="num">(0.0314)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0044<sup>***</sup></td><td class="num">+0.0042<sup>**</sup></td><td class="num">+0.0043<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0017)</td><td class="num">(0.0017)</td><td class="num">(0.0017)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0002)</td><td class="num">(0.0002)</td><td class="num">(0.0002)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.096</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. No separate surface main effect (absorbed by tournament × year FE); hard court is the implicit baseline. The interactions remain insignificant.
+</p>
+<h3>4.3 Testing tiebreaks as a boundary condition — Table 5: Tiebreak win</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0308</td><td class="num">+0.0087</td><td class="num">+0.0388</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0224)</td><td class="num">(0.0218)</td><td class="num">(0.0277)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0003<sup>***</sup></td><td class="num">−0.0003<sup>***</sup></td><td class="num">−0.0003<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0003<sup>***</sup></td><td class="num">+0.0003<sup>***</sup></td><td class="num">+0.0003<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0675</td><td class="num">−0.0647</td><td class="num">−0.0672</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0428)</td><td class="num">(0.0427)</td><td class="num">(0.0428)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0027</td><td class="num">+0.0023</td><td class="num">+0.0026</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0022)</td><td class="num">(0.0021)</td><td class="num">(0.0022)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">+0.0000</td><td class="num">+0.0001</td><td class="num">+0.0000</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0003)</td><td class="num">(0.0003)</td><td class="num">(0.0003)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.013</td><td class="num">0.013</td><td class="num">0.013</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">2,354</td><td class="num">2,354</td><td class="num">2,354</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Unit: team × tiebreak (two team-obs per standard 7-point tiebreak, sets 1–5); 1,177 tiebreaks in 923 matches. Same controls and FE as Table 3. None of the culture measures is significant.
+</p>
+<h3>Is the tiebreak effect different from the match effect? (not in the paper yet; added 2026-11-28)</h3>
 
-<h3>Table 4 — Outcome: Tiebreak Win &nbsp;|&nbsp; Unit: team × tiebreak &nbsp;|&nbsp; AME (d<em>P</em>/d<em>x</em>)</h3>
 <p>
-  Standard 7pt tiebreaks only, any set (1–5) — N = 2,354 team-obs (1,177 tiebreaks,
-  923 unique matches). Advantage-set deciders with no breaker played are not tiebreaks
-  and are excluded; no genuine 10-point super-tiebreak exists anywhere in this GS
-  dataset, so there is currently nothing valid to add as a robustness spec. Controls:
-  rank_mean, opp_rank_mean, single_top100, exp_mean_dm, exp_mean_dm_sq (same as Table 3;
-  exp_mean demeaned against this panel's own estimation-sample mean). FE: tournament×year
-  + round. SE clustered by match.
-</p>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture measure</td>
-        <td class="num">+0.0308</td>
-        <td class="num" style="color:blue">+0.0087</td>
-        <td class="num">+0.0026</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0224)<br>p=0.169</td>
-        <td class="num" style="color:blue">(0.0218)<br>p=0.690</td>
-        <td class="num">(0.0217)<br>p=0.905</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0003<sup>***</sup></td>
-        <td class="num">−0.0003<sup>***</sup></td>
-        <td class="num">−0.0003<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0003<sup>***</sup></td>
-        <td class="num">+0.0003<sup>***</sup></td>
-        <td class="num">+0.0003<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0675</td><td class="num">−0.0646</td><td class="num">−0.0644</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0428)<br>p=0.114</td>
-        <td class="num">(0.0427)<br>p=0.130</td>
-        <td class="num">(0.0427)<br>p=0.131</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0027</td><td class="num">+0.0023</td><td class="num">+0.0022</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0022)<br>p=0.217</td>
-        <td class="num">(0.0021)<br>p=0.285</td>
-        <td class="num">(0.0021)<br>p=0.297</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">+0.0000</td><td class="num">+0.0001</td><td class="num">+0.0001</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0003)<br>p=0.915</td>
-        <td class="num">(0.0003)<br>p=0.850</td>
-        <td class="num">(0.0003)<br>p=0.838</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.013</td><td class="num">0.013</td><td class="num">0.013</td></tr>
-    <tr><td>N</td>
-        <td class="num">2,354</td><td class="num">2,354</td><td class="num">2,354</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  Unit = one team per tiebreak (2 obs per tiebreak), covering sets 1–5. Culture AMEs are
-  small and insignificant across all three measures — homophily advantage does not extend
-  to within-match tiebreak outcomes. Ranking controls remain strongly significant
-  (p&lt;0.001), confirming the model captures real quality differences; tenure controls
-  are not significant in the tiebreak sample.
-</p>
-
-<h2>4.1 Robustness: Age at Tournament vs. Years Since Turning Pro</h2>
-<p>
-  <code>age_mean</code> (team average player age at the tournament, from date of birth) is a
-  second natural proxy for career maturity alongside <code>exp_mean</code> (years since turning
-  pro). The two are highly correlated — <strong>corr(age_mean, exp_mean) = 0.83</strong>; a
-  regression of age_mean_dm on exp_mean_dm + exp_mean_dm² gives R² = 0.70, i.e. an
-  <strong>implied VIF of 3.32</strong> for age if entered alongside experience. Entering both
-  together (Table 3-JOINT below) destabilizes each tenure term's own coefficient — both become
-  statistically insignificant even though each is significant on its own (Table 3 vs. Table
-  3-AGE) — so age is estimated in its own separate specification rather than added alongside
-  experience in the Table 3/4 main specs. Age coverage is complete (0 missing) in both the
-  match-win and tiebreak-win samples, so no rookie-style imputation is needed for age the way
-  exp_mean requires for 216 rookie team-obs.
-</p>
-
-<h3>Table 3-AGE — Outcome: Match Win, age_mean replacing exp_mean &nbsp;|&nbsp; N = 3,728</h3>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture measure</td>
-        <td class="num">+0.0332<sup>**</sup></td>
-        <td class="num" style="color:blue">+0.0410<sup>***</sup></td>
-        <td class="num">+0.0409<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0164)<br>p=0.043</td>
-        <td class="num" style="color:blue">(0.0158)<br>p=0.009</td>
-        <td class="num">(0.0157)<br>p=0.009</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">+0.0077</td><td class="num" style="color:blue">+0.0083</td><td class="num">+0.0089</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">p=0.805</td><td class="num" style="color:blue">p=0.791</td><td class="num">p=0.776</td></tr>
-    <tr><td>Team avg. age at tournament</td>
-        <td class="num">+0.0053<sup>**</sup></td>
-        <td class="num" style="color:blue">+0.0051<sup>**</sup></td>
-        <td class="num">+0.0051<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0023)<br>p=0.022</td>
-        <td class="num" style="color:blue">(0.0023)<br>p=0.027</td>
-        <td class="num">(0.0023)<br>p=0.028</td></tr>
-    <tr><td>Age, squared</td>
-        <td class="num">−0.0005</td><td class="num" style="color:blue">−0.0005</td><td class="num">−0.0005</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">p=0.154</td><td class="num" style="color:blue">p=0.147</td><td class="num">p=0.146</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.094</td><td class="num">0.095</td><td class="num">0.094</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  Same sample, FE (tournament×year + round), and clustering (by match) as Table 3.
-  Culture AMEs are essentially unchanged from Table 3 (e.g. same nationality: +0.0361 →
-  +0.0332, both p&lt;0.05), confirming the core finding is not an artefact of which
-  career-maturity proxy is used. Age itself is positive and significant, concave (like
-  experience), but the quadratic term is not significant here (p&gt;0.14).
-</p>
-
-<h4>Table 3-JOINT — age_mean and exp_mean entered together (diagnostic, not a preferred spec) &nbsp;|&nbsp; N = 3,728</h4>
-<table>
-  <thead>
-    <tr><th style="width:32%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture measure</td>
-        <td class="num">+0.0376<sup>**</sup></td>
-        <td class="num">+0.0467<sup>***</sup></td>
-        <td class="num">+0.0425<sup>***</sup></td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0028</td><td class="num">+0.0027</td><td class="num">+0.0028</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0029)<br>p=0.344</td>
-        <td class="num">(0.0029)<br>p=0.350</td>
-        <td class="num">(0.0029)<br>p=0.331</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr><td>Team avg. age at tournament</td>
-        <td class="num">+0.0026</td><td class="num">+0.0025</td><td class="num">+0.0022</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0040)<br>p=0.511</td>
-        <td class="num">(0.0040)<br>p=0.540</td>
-        <td class="num">(0.0040)<br>p=0.585</td></tr>
-    <tr><td>Age, squared</td>
-        <td class="num">+0.0001</td><td class="num">+0.0001</td><td class="num">+0.0001</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  Diagnostic only. With both tenure proxies in the model, neither the linear experience
-  term nor the linear age term remains statistically significant (p&gt;0.33 for both, in
-  every culture spec), and their standard errors roughly double relative to their
-  single-proxy specs (e.g. exp_mean_dm SE: 0.0017 → 0.0029). This is the expected
-  signature of near-collinear regressors, not evidence that career maturity stops
-  mattering — Table 3 and Table 3-AGE each show a significant, similarly-sized tenure
-  effect on its own. The culture AMEs themselves are robust throughout (+0.0332 to
-  +0.0467, still significant at 5% or better in every spec across Tables 3, 3-AGE, and
-  3-JOINT).
-</p>
-
-<h3>Table 4-AGE — Outcome: Tiebreak Win, age_mean replacing exp_mean &nbsp;|&nbsp; N = 2,354</h3>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture measure</td>
-        <td class="num">+0.0253</td>
-        <td class="num">+0.0043</td>
-        <td class="num">−0.0013</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0227)<br>p=0.264</td>
-        <td class="num">(0.0221)<br>p=0.845</td>
-        <td class="num">(0.0219)<br>p=0.953</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0003<sup>***</sup></td>
-        <td class="num">−0.0003<sup>***</sup></td>
-        <td class="num">−0.0003<sup>***</sup></td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0003<sup>***</sup></td>
-        <td class="num">+0.0003<sup>***</sup></td>
-        <td class="num">+0.0003<sup>***</sup></td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0691</td><td class="num">−0.0672</td><td class="num">−0.0671</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">p=0.107</td><td class="num">p=0.116</td><td class="num">p=0.116</td></tr>
-    <tr><td>Team avg. age at tournament</td>
-        <td class="num">−0.0002</td><td class="num">−0.0009</td><td class="num">−0.0010</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0030)<br>p=0.935</td>
-        <td class="num">(0.0030)<br>p=0.765</td>
-        <td class="num">(0.0030)<br>p=0.739</td></tr>
-    <tr><td>Age, squared</td>
-        <td class="num">+0.0002</td><td class="num">+0.0002</td><td class="num">+0.0002</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.013</td><td class="num">0.012</td><td class="num">0.012</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  Same tiebreak sample, FE, and clustering as Table 4. As with experience, age is not
-  significantly associated with tiebreak win (p&gt;0.6 throughout), and — as in Table
-  4 — none of the three culture measures reach significance either. The null tiebreak
-  result is not an artefact of which career-maturity proxy is used.
-</p>
-
-<h2>4.4 Robustness: Double-Counting / Non-Independence Check</h2>
-<p>
-  Per Lingqing's 2026-08-18 email: each match (Table 3) or tiebreak (Table 4) contributes
-  <strong>two</strong> team-rows that are mechanically linked — a win for one team is a loss
-  for the other, so the two rows are not independent draws. The main Tables 3–4 already
-  address this via SE clustered by <code>match_id</code> (the project spec from the start).
-  Two further checks were requested, both run here for both outcomes:
-</p>
-<ul>
-  <li><strong>No-intercept spec</strong>: keep both rows, drop the global intercept and give
-    tournament×year FE full-rank (all-levels) dummies instead of the usual
-    intercept + reference-dropped dummies. This spans the identical model as the baseline —
-    same column space, same fitted probabilities — so it is a <em>verification</em>, not a
-    new specification.</li>
-  <li><strong>Random-one-team spec</strong>: for each match (Table 3) / each specific tiebreak
-    (Table 4), keep only one team's row via a coin flip, removing the mechanical
-    complementarity entirely. Repeated over 100 random seeds, since any single draw is
-    arbitrary. Robust (HC1) SE for Table 3 (exactly one row per match after de-duplication, so
-    no clustering unit remains); SE stays clustered by <code>match_id</code> for Table 4 (a
-    match can still contribute more than one tiebreak-row after de-duplication).</li>
-</ul>
-
-<h3>No-intercept check: exact reparameterization, as expected</h3>
-<p>
-  The no-intercept spec reproduces Table 3 and Table 4 <strong>exactly</strong> — same AMEs,
-  same SEs, same p-values, same log-likelihood to three decimals (e.g. same-nationality
-  match-win LL = −2335.757 under both parameterizations). Dropping the intercept changes
-  nothing here; it is confirmed to be a pure relabeling of the same fixed-effects structure,
-  not an alternative model.
-</p>
-
-<h3>Random-one-team check: same direction, weaker power (as expected from halving N)</h3>
-<table>
-  <thead>
-    <tr><th style="width:20%">Outcome</th><th>Culture measure</th>
-        <th class="num">Baseline AME</th>
-        <th class="num">Random-one: mean AME (range, 100 seeds)</th>
-        <th class="num">Significant (p&lt;.05)</th></tr>
-  </thead>
-  <tbody>
-    <tr><td rowspan="3">Match win<br><span class="se">(N=1,864 per draw)</span></td>
-        <td>Same nationality</td><td class="num">+0.0361<sup>**</sup></td>
-        <td class="num">+0.0324&nbsp;[−0.0081,&nbsp;+0.0812]</td><td class="num">20/100</td></tr>
-    <tr><td>Same language</td><td class="num" style="color:blue">+0.0420<sup>***</sup></td>
-        <td class="num" style="color:blue">+0.0387&nbsp;[−0.0034,&nbsp;+0.0847]</td><td class="num" style="color:blue">39/100</td></tr>
-    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0501<sup>**</sup></td>
-        <td class="num">+0.0477&nbsp;[+0.0010,&nbsp;+0.1057]</td><td class="num">32/100</td></tr>
-    <tr><td rowspan="3">Tiebreak win<br><span class="se">(N≈1,177 per draw)</span></td>
-        <td>Same nationality</td><td class="num">+0.0308 (n.s.)</td>
-        <td class="num">+0.0304&nbsp;[−0.0305,&nbsp;+0.0746]</td><td class="num">7/100</td></tr>
-    <tr><td>Same language</td><td class="num" style="color:blue">+0.0087 (n.s.)</td>
-        <td class="num" style="color:blue">+0.0077&nbsp;[−0.0419,&nbsp;+0.0677]</td><td class="num">3/100</td></tr>
-    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0388 (n.s.)</td>
-        <td class="num">+0.0381&nbsp;[−0.0399,&nbsp;+0.1175]</td><td class="num">8/100</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  All 100 tiebreak seeds converge in every spec (no singular-Hessian failures with the
-  corrected, qualifying-round-excluded tiebreak panel). The linguistic-proximity rows use the
-  continuous <code>prox1</code> measure (as in <code>main.tex</code>), so their baseline is the
-  <code>prox1</code> AME (+0.0501 match win, +0.0388 tiebreak), not the binary column-(3)
-  estimate in Tables 3–4 above. An earlier 10-seed version of this check (seeds 0–9) happened
-  to draw favourably (e.g. same-nationality mean +0.0466, 5/10 significant); the 100-seed
-  version reported here is the more reliable summary.
-</p>
-<p class="note">
-  <strong>Note on cross-checking against Stata:</strong> the no-intercept check above is a
-  deterministic reparameterization and reproduces exactly in Stata (same AMEs, same LL to
-  three decimals). The random-one-team draws, however, use each engine's own RNG (Stata's
-  native generator vs. numpy's <code>default_rng</code>), so a given seed does not select
-  the same rows in both — the specific mean AMEs, ranges, and per-seed significance counts
-  reported here are Python-run numbers and are not expected to reproduce bit-for-bit in
-  Stata. Re-running the check in Stata (2026-08-19) confirms the same qualitative pattern —
-  match-win estimates stay positive-signed with reduced power, and the tiebreak result stays
-  null throughout — but with different individual draws (e.g. Stata hit zero convergence
-  failures across its 10 tiebreak seeds). Since the tiebreak baseline itself is a null
-  estimate, any sign wobble across engines is noise around zero, not a disagreement about the
-  finding. The Stata block now also runs 100 seeds and needs to be re-run for the cross-check.
-</p>
-<p class="note">
-  Every match-win mean AME stays positive and close to its baseline (0.0324 vs 0.0361,
-  0.0387 vs 0.0420, 0.0477 vs 0.0501) — there is no evidence the two-rows-per-match design
-  was manufacturing the effect. What changes is <strong>power</strong>: halving the sample
-  inflates the mean SE by almost exactly √2 (0.0230 vs 0.0164 for same nationality, 0.0221
-  vs 0.0157 for same language, 0.0283 vs 0.0202 for prox1), so individual draws reach the 5%
-  level in only 20–39% of cases — least often for same nationality, already the weakest of
-  the three measures at p=0.028 in the full sample, most often for same language (p=0.007
-  at baseline). The tiebreak table's null result stays null
-  either way. <strong>Conclusion:</strong> the stacked-both-rows + match-clustered design
-  already used throughout this report is the correct and more efficient choice — the
-  standard fix in the paired/matched-data literature — and the random-one-team check
-  supports rather than overturns it.
-</p>
-
-<h2>4.5 Is the Tiebreak Effect Different from the Match Effect? (added 2026-11-28)</h2>
-<p>
-  Table 4's tiebreak AMEs are insignificant, but that alone does not show the association is
+  Table 5's tiebreak AMEs are insignificant, but that alone does not show the association is
   <em>smaller</em> in tiebreaks than in matches. This tests the difference directly:
-  (a) a cluster bootstrap over matches (B = 300), re-estimating both the Table 3 and Table 4
+  (a) a cluster bootstrap over matches (B = 300), re-estimating both the Table 3 and Table 5
   logits in each draw and recording the difference in AMEs (whole matches are resampled, so the
   correlation between a match's team-rows and its tiebreak-rows is kept); (b) a stacked LPM of
   match and tiebreak rows, every regressor and FE interacted with a tiebreak dummy, clustered by
@@ -777,864 +356,119 @@
   converged, seed 20261126. The Stata file replicates the stacked-LPM column only.
 </p>
 
-<h2>4.6 Player Fixed Effects (added 2026-11-28)</h2>
-<p>
-  Same-culture pairs may differ from mixed pairs in unobserved, persistent player
-  characteristics (talent beyond ranking, style, familiarity with compatriots). Player fixed
-  effects remove anything constant about a player: the culture coefficient is then identified
-  only from players observed with both culturally similar and dissimilar partners across
-  tournaments. LPM (logit with ~540 player dummies suffers from the incidental-parameters
-  problem) with one dummy per player (=1 if in the team), plus Table 3's controls and FE,
-  SE clustered by match. Column (1) is the same LPM without player FE.
-  <span class="se">541 distinct players; 455 appear more than once (median 6 appearances).</span>
-</p>
+<h3>4.4 Professional experience as a moderating factor</h3>
+<h3>4.4.1 Average professional experience — Table 6</h3>
 <table>
   <thead>
-    <tr><th>Culture measure</th><th class="num">(1) LPM, no player FE</th>
-        <th class="num">(2) LPM + player FE</th><th class="num">p in (2)</th>
-        <th class="num">Players with within-player variation</th></tr>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
   </thead>
   <tbody>
-    <tr><td>Same nationality</td><td class="num">+0.0330<sup>**</sup> <span class="se">(0.0164)</span></td>
-        <td class="num">+0.0232 <span class="se">(0.0321)</span></td><td class="num">0.469</td>
-        <td class="num">241</td></tr>
-    <tr><td>Same language</td><td class="num">+0.0423<sup>***</sup> <span class="se">(0.0159)</span></td>
-        <td class="num">+0.0346 <span class="se">(0.0297)</span></td><td class="num">0.245</td>
-        <td class="num">260</td></tr>
-    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0494<sup>**</sup> <span class="se">(0.0204)</span></td>
-        <td class="num">−0.0016 <span class="se">(0.0411)</span></td><td class="num">0.969</td>
-        <td class="num">310</td></tr>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0361<sup>**</sup></td><td class="num">+0.0394<sup>**</sup></td><td class="num">+0.0473<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0164)</td><td class="num">(0.0157)</td><td class="num">(0.0203)</td></tr>
+    <tr><td>C × exp_mean_dm</td><td class="num">+0.0008</td><td class="num">+0.0070<sup>**</sup></td><td class="num">+0.0053</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0033)</td><td class="num">(0.0032)</td><td class="num">(0.0042)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
   </tbody>
 </table>
 <p class="note">
-  N = 3,728 team-obs in every column; R² rises from 0.116 to 0.285 with player FE. With player
-  fixed effects, none of the three associations is significant. For nationality and language
-  the point estimates keep roughly 70–80% of their size while the standard errors double; for
-  linguistic proximity the estimate falls to zero. The main result is therefore not robust to
-  player fixed effects: it cannot be distinguished from persistent differences between the
-  players who form same-culture partnerships, although the within-player estimates are
-  imprecise and also cannot rule out effects of the Table 3 size for nationality and language.
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. exp_mean_dm = team average professional years minus the sample mean (11.93; SD 5.17). C is the association at mean experience. The interaction is positive for all three measures but significant only for same language.
 </p>
-
-<h2>5. Heterogeneity Analysis</h2>
-<p>
-  Four sets of interactions are estimated on the main match-win sample (N = 3,728 team-obs),
-  all with the full Table 3 control set (rank_mean, opp_rank_mean, single_top100, exp_mean_dm,
-  exp_mean_dm_sq): <strong>Table 5</strong>, culture × surface, testing surface-specific
-  coordination demands; <strong>Table 6</strong>, culture × Hofstede individualism score
-  (team-level, demeaned), testing whether collectivist teams gain more from cultural
-  homophily; <strong>Table 6a</strong>, culture × years since turning pro (team average),
-  testing whether experienced teams benefit more from cultural alignment; and
-  <strong>Table 6b</strong>, culture × within-team experience gap, testing whether
-  mismatched-experience teammates benefit more from cultural alignment.
-</p>
-<p>
-  Hofstede individualism scores (IDV) are taken from Geert Hofstede's official
-  6-dimension dataset (2015 release, <a href="https://geerthofstede.com">geerthofstede.com</a>).
-  Countries not covered by Hofstede are assigned proxy scores following two tiers:
-  <em>Tier 1</em> (direct cultural/linguistic kin, high confidence): BIH→SRB,
-  CYP→GRC, MCO→FRA, MDA→ROU; <em>Tier 2</em> (same-region / closest available,
-  moderate confidence): BLR→RUS, BOL→PER, DOM→COL, LBN→Arab composite (IDV=38),
-  TUN→MAR, GEO→TUR, KAZ→RUS, UKR→RUS, UZB→RUS. The team-level score is
-  IC_team = (IDV_p1 + IDV_p2) / 2, demeaned across the GS regression sample
-  (mean = 62.98, SD = 20.85).
-</p>
-
-<h3>Table 5 — Heterogeneity: Culture × Surface &nbsp;|&nbsp; N = 3,728</h3>
-<p>
-  Two specs, each pooling two surfaces into a single baseline rather than using all three
-  at once. <strong>Spec (a)</strong>: grass vs. rest (hardcourt + clay pooled as baseline).
-  <strong>Spec (b)</strong>: clay vs. rest (hardcourt + grass pooled as baseline).
-  <strong>No tournament×year FE</strong> (round FE only) — with only two surface groups
-  and no tournament×year FE, the surface main effect is directly estimable rather than
-  absorbed, unlike the collinearity issue that arose with all three surfaces plus
-  tournament×year FE together.
-</p>
+<h3>Table 6 robustness (paper text): adding C × exp_mean_dm²</h3>
 <table>
   <thead>
-    <tr><th style="width:28%">Variable</th>
-        <th class="num" colspan="2">(1) Same Nationality</th>
-        <th class="num" colspan="2">(2) Same Language</th>
-        <th class="num" colspan="2">(3) Lang. Proximity</th></tr>
-    <tr><th></th>
-        <th class="num">(a) grass</th><th class="num">(b) clay</th>
-        <th class="num">(a) grass</th><th class="num">(b) clay</th>
-        <th class="num">(a) grass</th><th class="num">(b) clay</th></tr>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
   </thead>
   <tbody>
-    <tr><td>Culture (C) — pooled baseline</td>
-        <td class="num">+0.0395<sup>**</sup></td><td class="num">+0.0351<sup>*</sup></td>
-        <td class="num">+0.0439<sup>**</sup></td><td class="num">+0.0477<sup>***</sup></td>
-        <td class="num">+0.0416<sup>**</sup></td><td class="num">+0.0401<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0183)<br>p=0.031</td><td class="num">(0.0189)<br>p=0.064</td>
-        <td class="num">(0.0176)<br>p=0.013</td><td class="num">(0.0182)<br>p=0.009</td>
-        <td class="num">(0.0176)<br>p=0.018</td><td class="num">(0.0181)<br>p=0.027</td></tr>
-    <tr><td>Surface (grass in (a) / clay in (b))</td>
-        <td class="num">+0.0097</td><td class="num">−0.0017</td>
-        <td class="num">−0.0022</td><td class="num">+0.0047</td>
-        <td class="num">+0.0019</td><td class="num">−0.0037</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0149)<br>p=0.515</td><td class="num">(0.0142)<br>p=0.903</td>
-        <td class="num">(0.0207)<br>p=0.916</td><td class="num">(0.0188)<br>p=0.804</td>
-        <td class="num">(0.0209)<br>p=0.927</td><td class="num">(0.0194)<br>p=0.850</td></tr>
-    <tr><td>C × Surface</td>
-        <td class="num">−0.0169</td><td class="num">+0.0023</td>
-        <td class="num">+0.0070</td><td class="num">−0.0084</td>
-        <td class="num">+0.0003</td><td class="num">+0.0061</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0376)<br>p=0.653</td><td class="num">(0.0347)<br>p=0.948</td>
-        <td class="num">(0.0364)<br>p=0.847</td><td class="num">(0.0340)<br>p=0.805</td>
-        <td class="num">(0.0364)<br>p=0.994</td><td class="num">(0.0344)<br>p=0.860</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td><td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td><td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td><td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td><td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td><td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td><td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0015</td><td class="num">−0.0013</td>
-        <td class="num">−0.0004</td><td class="num">−0.0003</td>
-        <td class="num">+0.0002</td><td class="num">+0.0003</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0304)<br>p=0.962</td><td class="num">(0.0304)<br>p=0.965</td>
-        <td class="num">(0.0304)<br>p=0.990</td><td class="num">(0.0305)<br>p=0.992</td>
-        <td class="num">(0.0304)<br>p=0.994</td><td class="num">(0.0305)<br>p=0.992</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0044<sup>***</sup></td><td class="num">+0.0044<sup>***</sup></td>
-        <td class="num">+0.0042<sup>**</sup></td><td class="num">+0.0042<sup>**</sup></td>
-        <td class="num">+0.0042<sup>**</sup></td><td class="num">+0.0042<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0017)<br>p=0.008</td><td class="num">(0.0017)<br>p=0.008</td>
-        <td class="num">(0.0016)<br>p=0.010</td><td class="num">(0.0016)<br>p=0.010</td>
-        <td class="num">(0.0016)<br>p=0.011</td><td class="num">(0.0016)<br>p=0.011</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td><td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td><td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td><td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.096</td><td class="num">0.096</td>
-        <td class="num">0.097</td><td class="num">0.097</td>
-        <td class="num">0.096</td><td class="num">0.096</td></tr>
-    <tr><td>N</td>
-        <td class="num" colspan="2">3,728</td>
-        <td class="num" colspan="2">3,728</td>
-        <td class="num" colspan="2">3,728</td></tr>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0432<sup>**</sup></td><td class="num">+0.0303</td><td class="num">+0.0323</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0197)</td><td class="num">(0.0195)</td><td class="num">(0.0253)</td></tr>
+    <tr><td>C × exp_mean_dm</td><td class="num">+0.0007</td><td class="num">+0.0072<sup>**</sup></td><td class="num">+0.0052</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0033)</td><td class="num">(0.0032)</td><td class="num">(0.0042)</td></tr>
+    <tr><td>C × exp_mean_dm²</td><td class="num">−0.0003</td><td class="num">+0.0004</td><td class="num">+0.0006</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0005)</td><td class="num">(0.0005)</td><td class="num">(0.0006)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0059</td><td class="num">−0.0048</td><td class="num">−0.0032</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0315)</td><td class="num">(0.0314)</td><td class="num">(0.0314)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0040<sup>*</sup></td><td class="num">−0.0001</td><td class="num">+0.0008</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0022)</td><td class="num">(0.0025)</td><td class="num">(0.0034)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0006<sup>*</sup></td><td class="num">−0.0010<sup>***</sup></td><td class="num">−0.0012<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0003)</td><td class="num">(0.0004)</td><td class="num">(0.0005)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.098</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
   </tbody>
 </table>
 <p class="note">
-  Controls: rank_mean, opp_rank_mean, single_top100, exp_mean_dm, exp_mean_dm_sq. FE: round
-  only (no tournament×year FE). SE clustered by match. All surface main effects and
-  interactions are insignificant (p &gt; 0.67 throughout) in both specs. The culture
-  advantage documented in Table 3 does not vary significantly by surface.
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. The quadratic interactions are small and insignificant for all three measures.
 </p>
-
-<h4>Table 5 robustness — tournament×year FE, interaction only (no surface main effect) &nbsp;|&nbsp; N = 3,728</h4>
-<p>
-  Restores the full <strong>tournament×year FE</strong> (rather than dropping to round-only)
-  and drops the separate surface main effect, keeping only Culture × grass and Culture × clay
-  together in one spec (hardcourt is the implicit baseline for both interactions, all three
-  surfaces entering through the interactions alone). This is the mirror image of the main
-  Table 5 spec's tradeoff: T×Y FE is restored, but the surface main effect can no longer be
-  separately identified from the tournament dummies it's nested in.
-</p>
+<h3>4.4.2 Experience gaps within the team — Table 7</h3>
 <table>
   <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
   </thead>
   <tbody>
-    <tr><td>Culture (C) — hardcourt baseline</td>
-        <td class="num">+0.0408<sup>*</sup></td>
-        <td class="num">+0.0467<sup>**</sup></td>
-        <td class="num">+0.0395<sup>*</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0230)<br>p=0.076</td>
-        <td class="num">(0.0222)<br>p=0.036</td>
-        <td class="num">(0.0221)<br>p=0.074</td></tr>
-    <tr><td>C × grass</td>
-        <td class="num">−0.0181</td>
-        <td class="num">+0.0042</td>
-        <td class="num">+0.0023</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0405)<br>p=0.655</td>
-        <td class="num">(0.0391)<br>p=0.914</td>
-        <td class="num">(0.0390)<br>p=0.953</td></tr>
-    <tr><td>C × clay</td>
-        <td class="num">−0.0026</td>
-        <td class="num">−0.0069</td>
-        <td class="num">+0.0071</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0375)<br>p=0.945</td>
-        <td class="num">(0.0368)<br>p=0.851</td>
-        <td class="num">(0.0370)<br>p=0.849</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0042</td>
-        <td class="num">−0.0030</td>
-        <td class="num">−0.0023</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0315)<br>p=0.894</td>
-        <td class="num">(0.0315)<br>p=0.925</td>
-        <td class="num">(0.0315)<br>p=0.941</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0044<sup>***</sup></td>
-        <td class="num">+0.0043<sup>**</sup></td>
-        <td class="num">+0.0042<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0017)<br>p=0.008</td>
-        <td class="num">(0.0017)<br>p=0.010</td>
-        <td class="num">(0.0017)<br>p=0.011</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0356<sup>**</sup></td><td class="num">+0.0408<sup>***</sup></td><td class="num">+0.0473<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0164)</td><td class="num">(0.0157)</td><td class="num">(0.0203)</td></tr>
+    <tr><td>C × exp_gap_dm</td><td class="num">+0.0032</td><td class="num">+0.0040</td><td class="num">+0.0031</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0034)</td><td class="num">(0.0032)</td><td class="num">(0.0041)</td></tr>
+    <tr><td>exp_gap_dm (main)</td><td class="num">−0.0036<sup>*</sup></td><td class="num">−0.0046<sup>*</sup></td><td class="num">−0.0043</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0021)</td><td class="num">(0.0025)</td><td class="num">(0.0031)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0075</td><td class="num">−0.0066</td><td class="num">−0.0055</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0314)</td><td class="num">(0.0314)</td><td class="num">(0.0313)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0049<sup>***</sup></td><td class="num">+0.0050<sup>***</sup></td><td class="num">+0.0050<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0018)</td><td class="num">(0.0018)</td><td class="num">(0.0018)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0002)</td><td class="num">(0.0002)</td><td class="num">(0.0002)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
   </tbody>
 </table>
 <p class="note">
-  Controls: same as Table 5 above. FE: tournament×year + round (T×Y FE restored). SE
-  clustered by match. The culture main effect (evaluated at hardcourt) is somewhat larger
-  and more significant here than in the round-FE spec (e.g. same nationality: +0.0395 →
-  +0.0408; same language: +0.0439 → +0.0467), but both C×grass and C×clay interactions
-  remain small and insignificant across all three culture measures (p &gt; 0.65 throughout) —
-  the same conclusion as the round-FE spec. The two specifications agree: the cultural
-  homophily advantage does not vary meaningfully by surface, regardless of whether
-  tournament×year FE or a surface main effect is used to absorb tournament-level variation.
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. exp_gap_dm = |exp<sub>i</sub> − exp<sub>j</sub>| between the teammates, demeaned (mean 5.50, SD 4.92). The interaction is positive but insignificant for all three measures.
 </p>
-
-<h3>Table 6 — Heterogeneity: Culture × Hofstede Individualism (demeaned) &nbsp;|&nbsp; N = 3,728</h3>
-<p>
-  IC_team_dm = team-average Hofstede IDV score minus the sample mean (62.98). Positive
-  values = more individualist than average. Hypothesis: more individualist teams rely less
-  on in-group bonding → negative θ. Spec 2 only (includes the main IC effect) — the
-  reported specification.
-</p>
+<h3>Table 7 robustness: adding C × exp_gap_dm² and exp_gap_dm²</h3>
 <table>
   <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
   </thead>
   <tbody>
-    <tr><td>Culture (C)</td>
-        <td class="num">+0.0293<sup>*</sup></td>
-        <td class="num">+0.0393<sup>**</sup></td>
-        <td class="num">+0.0352<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0167)<br>p=0.079</td>
-        <td class="num">(0.0163)<br>p=0.016</td>
-        <td class="num">(0.0163)<br>p=0.031</td></tr>
-    <tr><td>IC_team_dm</td>
-        <td class="num">+0.0011<sup>*</sup></td>
-        <td class="num">+0.0007</td>
-        <td class="num">+0.0007</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0006)<br>p=0.065</td>
-        <td class="num">(0.0008)<br>p=0.356</td>
-        <td class="num">(0.0008)<br>p=0.349</td></tr>
-    <tr><td>C × IC_team_dm (θ)</td>
-        <td class="num">−0.00046</td>
-        <td class="num">+0.00007</td>
-        <td class="num">+0.00009</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.00079)<br>p=0.562</td>
-        <td class="num">(0.00089)<br>p=0.936</td>
-        <td class="num">(0.00089)<br>p=0.922</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0028</td>
-        <td class="num">−0.0016</td>
-        <td class="num">−0.0010</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0316)<br>p=0.930</td>
-        <td class="num">(0.0316)<br>p=0.960</td>
-        <td class="num">(0.0316)<br>p=0.975</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0051<sup>***</sup></td>
-        <td class="num">+0.0050<sup>***</sup></td>
-        <td class="num">+0.0049<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0017)<br>p=0.003</td>
-        <td class="num">(0.0017)<br>p=0.004</td>
-        <td class="num">(0.0017)<br>p=0.004</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.002</td>
-        <td class="num">(0.0002)<br>p=0.002</td>
-        <td class="num">(0.0002)<br>p=0.002</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.097</td><td class="num">0.098</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0394<sup>**</sup></td><td class="num">+0.0373<sup>*</sup></td><td class="num">+0.0429<sup>*</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0194)</td><td class="num">(0.0192)</td><td class="num">(0.0249)</td></tr>
+    <tr><td>C × exp_gap_dm</td><td class="num">+0.0039</td><td class="num">+0.0030</td><td class="num">+0.0017</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0044)</td><td class="num">(0.0043)</td><td class="num">(0.0056)</td></tr>
+    <tr><td>C × exp_gap_dm²</td><td class="num">−0.0001</td><td class="num">+0.0002</td><td class="num">+0.0002</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0005)</td><td class="num">(0.0005)</td><td class="num">(0.0007)</td></tr>
+    <tr><td>exp_gap_dm</td><td class="num">−0.0030</td><td class="num">−0.0033</td><td class="num">−0.0025</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0029)</td><td class="num">(0.0035)</td><td class="num">(0.0045)</td></tr>
+    <tr><td>exp_gap_dm²</td><td class="num">−0.0001</td><td class="num">−0.0002</td><td class="num">−0.0003</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0004)</td><td class="num">(0.0004)</td><td class="num">(0.0005)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0072</td><td class="num">−0.0062</td><td class="num">−0.0050</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0314)</td><td class="num">(0.0314)</td><td class="num">(0.0313)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0052<sup>***</sup></td><td class="num">+0.0052<sup>***</sup></td><td class="num">+0.0052<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0019)</td><td class="num">(0.0018)</td><td class="num">(0.0018)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0007<sup>**</sup></td><td class="num">−0.0007<sup>**</sup></td><td class="num">−0.0007<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0003)</td><td class="num">(0.0003)</td><td class="num">(0.0003)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
   </tbody>
 </table>
 <p class="note">
-  Controls: rank_mean, opp_rank_mean, single_top100, exp_mean_dm, exp_mean_dm_sq. FE:
-  tournament×year + round. SE clustered by match. The culture main effects are
-  consistent with Table 3. The interaction θ is small and insignificant across all three
-  measures (p &gt; 0.56), providing no evidence that individualism moderates the cultural
-  homophily advantage. The main IC_team_dm coefficient is positive and marginally
-  significant for same nationality (p=0.065) — teams with higher individualism scores
-  perform somewhat better overall — but is insignificant for the language measures
-  (p&gt;0.34).
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. The quadratic terms are insignificant throughout.
 </p>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2>5. Team Formation and Cultural Sorting</h2>
+<h3>5.1 Cultural sorting in partnership formation (paper Table 8)</h3>
 
-<h4>Table 6 robustness — dropping Tier-2 Hofstede-proxy countries &nbsp;|&nbsp; N = 3,577</h4>
-<p>
-  Team-obs involving a player whose IDV score relies on a Tier-2 (moderate-confidence)
-  proxy — BLR, BOL, DOM, GEO, KAZ, LBN, TUN, UKR, UZB — are dropped (151 of 3,728 team-obs),
-  leaving only direct Hofstede matches and Tier-1 (high-confidence) proxies.
-</p>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture (C)</td>
-        <td class="num">+0.0206</td>
-        <td class="num">+0.0308<sup>*</sup></td>
-        <td class="num">+0.0266</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0171)<br>p=0.229</td>
-        <td class="num">(0.0167)<br>p=0.065</td>
-        <td class="num">(0.0166)<br>p=0.109</td></tr>
-    <tr><td>IC_team_dm</td>
-        <td class="num">+0.0007</td>
-        <td class="num">−0.0000</td>
-        <td class="num">+0.0000</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0006)<br>p=0.264</td>
-        <td class="num">(0.0008)<br>p=0.999</td>
-        <td class="num">(0.0008)<br>p=0.998</td></tr>
-    <tr><td>C × IC_team_dm (θ)</td>
-        <td class="num">+0.00009</td>
-        <td class="num">+0.00090</td>
-        <td class="num">+0.00092</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.00081)<br>p=0.913</td>
-        <td class="num">(0.00093)<br>p=0.334</td>
-        <td class="num">(0.00093)<br>p=0.322</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0008<sup>***</sup></td>
-        <td class="num">+0.0008<sup>***</sup></td>
-        <td class="num">+0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0118</td>
-        <td class="num">−0.0101</td>
-        <td class="num">−0.0096</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0329)<br>p=0.720</td>
-        <td class="num">(0.0330)<br>p=0.759</td>
-        <td class="num">(0.0330)<br>p=0.770</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0053<sup>***</sup></td>
-        <td class="num">+0.0051<sup>***</sup></td>
-        <td class="num">+0.0051<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0017)<br>p=0.002</td>
-        <td class="num">(0.0017)<br>p=0.003</td>
-        <td class="num">(0.0017)<br>p=0.003</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.002</td>
-        <td class="num">(0.0002)<br>p=0.002</td>
-        <td class="num">(0.0002)<br>p=0.002</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.097</td><td class="num">0.098</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,577</td><td class="num">3,577</td><td class="num">3,577</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  Same controls and FE as Table 6 above (exp_mean_dm carries the full-sample demeaning
-  constant into this subsample rather than being re-centered), estimated on the
-  Tier-2-excluded subsample.
-  Point estimates on C shrink somewhat relative to the full-sample spec (e.g. same
-  nationality: +0.0293 → +0.0206, no longer significant), consistent with the smaller,
-  more homogeneous sample rather than a change in sign or a qualitatively different
-  story. The IC_team_dm main effect for same nationality also loses significance
-  (p=0.065 → p=0.264) once the weaker-confidence proxy countries are dropped, so that
-  result should be treated as sensitive to the Tier-2 approximations. The θ interaction
-  remains small and insignificant throughout, matching the full-sample conclusion that
-  individualism does not moderate the cultural homophily advantage.
-</p>
-
-<h3>Table 6a — Heterogeneity: Culture × Years Since Turning Pro &nbsp;|&nbsp; N = 3,728</h3>
-<p>
-  exp_mean is demeaned (exp_mean_dm = exp_mean − sample mean of 11.93 years since turning pro,
-  SD = 5.17), consistent with how ic_team_dm is demeaned for Table 6. The main effect of
-  culture (C) is therefore evaluated at the sample-average tenure level, not at
-  zero; the interaction captures how the marginal effect changes per additional year since
-  turning pro relative to that average. exp_mean_dm_sq = exp_mean_dm² (the demeaned quadratic
-  control, used consistently across every table in this report) is included alongside
-  exp_mean_dm, per the blanket rule that all heterogeneity tables carry the full Table 3/4
-  control set.
-</p>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture (C) — mean experience</td>
-        <td class="num">+0.0361<sup>**</sup></td>
-        <td class="num" style="color:blue">+0.0394<sup>**</sup></td>
-        <td class="num">+0.0392<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0164)<br>p=0.028</td>
-        <td class="num" style="color:blue">(0.0157)<br>p=0.012</td>
-        <td class="num">(0.0156)<br>p=0.012</td></tr>
-    <tr><td>C × exp_mean_dm</td>
-        <td class="num">+0.0008</td>
-        <td class="num" style="color:blue">+0.0070<sup>**</sup></td>
-        <td class="num">+0.0068<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0033)<br>p=0.809</td>
-        <td class="num" style="color:blue">(0.0032)<br>p=0.029</td>
-        <td class="num">(0.0032)<br>p=0.034</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0045</td>
-        <td class="num">−0.0060</td>
-        <td class="num">−0.0054</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0315)<br>p=0.886</td>
-        <td class="num">(0.0313)<br>p=0.848</td>
-        <td class="num">(0.0313)<br>p=0.864</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0041<sup>*</sup></td>
-        <td class="num">+0.0002</td>
-        <td class="num">+0.0002</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0023)<br>p=0.070</td>
-        <td class="num">(0.0025)<br>p=0.944</td>
-        <td class="num">(0.0025)<br>p=0.948</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.096</td><td class="num">0.098</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  Controls: rank_mean, opp_rank_mean, single_top100, exp_mean_dm, exp_mean_dm_sq (full
-  Table 3 control set). FE: tournament×year + round. SE clustered by match. With
-  exp_mean_dm_sq back in the model, the culture main effects at mean experience are close to
-  Table 3's own estimates (+0.0361/<span style="color:blue">+0.0420</span>/+0.0419) and all significant. The positive and
-  significant interaction for language/proximity (p≈<span style="color:blue">0.029</span>–0.034) implies that
-  advantage grows further with experience above the mean; nationality homophily shows no
-  significant experience gradient (p=0.809).
-</p>
-
-<h4>Table 6a robustness — adding Culture × exp_mean_dm² &nbsp;|&nbsp; N = 3,728</h4>
-<p>
-  Adds a quadratic interaction term, Culture × exp_mean_dm_sq, alongside the linear
-  Culture × exp_mean_dm interaction reported above, to check the linear-interaction finding
-  isn't an artefact of a curved true relationship. Same controls, FE, and clustering as the
-  main Table 6a spec.
-</p>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture (C) — mean experience</td>
-        <td class="num">+0.0432<sup>**</sup></td>
-        <td class="num">+0.0357<sup>*</sup></td>
-        <td class="num">+0.0319</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0197)<br>p=0.028</td>
-        <td class="num">(0.0195)<br>p=0.066</td>
-        <td class="num">(0.0194)<br>p=0.100</td></tr>
-    <tr><td>C × exp_mean_dm</td>
-        <td class="num">+0.0007</td>
-        <td class="num">+0.0070<sup>**</sup></td>
-        <td class="num">+0.0069<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0033)<br>p=0.839</td>
-        <td class="num">(0.0032)<br>p=0.028</td>
-        <td class="num">(0.0032)<br>p=0.031</td></tr>
-    <tr><td>C × exp_mean_dm² (quadratic)</td>
-        <td class="num">−0.0003</td>
-        <td class="num">+0.0003</td>
-        <td class="num">+0.0003</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0005)<br>p=0.541</td>
-        <td class="num">(0.0005)<br>p=0.528</td>
-        <td class="num">(0.0005)<br>p=0.537</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0059</td>
-        <td class="num">−0.0049</td>
-        <td class="num">−0.0043</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0315)<br>p=0.852</td>
-        <td class="num">(0.0314)<br>p=0.876</td>
-        <td class="num">(0.0314)<br>p=0.890</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0040<sup>*</sup></td>
-        <td class="num">+0.0000</td>
-        <td class="num">+0.0000</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0022)<br>p=0.072</td>
-        <td class="num">(0.0025)<br>p=0.986</td>
-        <td class="num">(0.0025)<br>p=0.988</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0006<sup>*</sup></td>
-        <td class="num">−0.0010<sup>**</sup></td>
-        <td class="num">−0.0009<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0003)<br>p=0.068</td>
-        <td class="num">(0.0004)<br>p=0.012</td>
-        <td class="num">(0.0004)<br>p=0.013</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.096</td><td class="num">0.098</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  The quadratic interaction term is small and insignificant for all three culture measures
-  (p &gt; 0.5 throughout), so the curved-relationship concern doesn't hold up — the linear
-  interaction finding from the main Table 6a spec stands. The linear C × exp_mean_dm term is
-  essentially unchanged in sign, magnitude, and significance (language/proximity still
-  positive and significant at p≈0.03; nationality still flat), confirming the main spec is
-  not mis-specified by omitting the square.
-</p>
-
-<h3>Table 6b — Heterogeneity: Culture × Within-Team Experience Gap &nbsp;|&nbsp; N = 3,728</h3>
-<p>
-  Tests a different hypothesis from Table 6a: rather than whether more <em>experienced</em>
-  teams benefit more from cultural alignment, this asks whether <em>mismatched</em> teams do —
-  the idea being that shared culture/language substitutes for shared on-court experience when
-  one teammate is a veteran and the other is new. exp_gap = |exp_i − exp_j|, the absolute
-  difference in each teammate's own years since turning pro (not the team average used
-  elsewhere). Individual player tenure is imputed to 1 year for rookies (raw tenure ≤0),
-  matching the exp_mean imputation rule; a team of two rookies has exp_gap = 0. Demeaned
-  (exp_gap_dm = exp_gap − sample mean of 5.50 years, SD = 4.92) for the same reason every
-  other interaction table is demeaned — so the culture main effect is evaluated at the
-  average gap, not at a perfectly-matched (zero-gap) team. Controls: full Table 3 set
-  (rank_mean, opp_rank_mean, single_top100, exp_mean_dm, exp_mean_dm_sq — team-average
-  tenure and its square, same as every other table) plus exp_gap_dm itself as an added
-  control, per the request that the gap variable be included alongside its interaction.
-  FE: tournament×year + round. SE clustered by match.
-</p>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture (C) — mean gap</td>
-        <td class="num">+0.0356<sup>**</sup></td>
-        <td class="num" style="color:blue">+0.0408<sup>***</sup></td>
-        <td class="num">+0.0409<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0164)<br>p=0.030</td>
-        <td class="num" style="color:blue">(0.0157)<br>p=0.009</td>
-        <td class="num">(0.0157)<br>p=0.009</td></tr>
-    <tr><td>C × exp_gap_dm</td>
-        <td class="num">+0.0032</td>
-        <td class="num" style="color:blue">+0.0040</td>
-        <td class="num">+0.0036</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0034)<br>p=0.344</td>
-        <td class="num" style="color:blue">(0.0032)<br>p=0.214</td>
-        <td class="num">(0.0032)<br>p=0.261</td></tr>
-    <tr><td>exp_gap_dm (main)</td>
-        <td class="num">−0.0036<sup>*</sup></td>
-        <td class="num">−0.0045<sup>*</sup></td>
-        <td class="num">−0.0045<sup>*</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0021)<br>p=0.082</td>
-        <td class="num">(0.0025)<br>p=0.065</td>
-        <td class="num">(0.0025)<br>p=0.067</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0075</td>
-        <td class="num">−0.0063</td>
-        <td class="num">−0.0055</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0314)<br>p=0.810</td>
-        <td class="num">(0.0314)<br>p=0.842</td>
-        <td class="num">(0.0314)<br>p=0.861</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0049<sup>***</sup></td>
-        <td class="num">+0.0051<sup>***</sup></td>
-        <td class="num">+0.0050<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0018)<br>p=0.006</td>
-        <td class="num">(0.0018)<br>p=0.004</td>
-        <td class="num">(0.0018)<br>p=0.004</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td>
-        <td class="num">−0.0008<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td>
-        <td class="num">(0.0002)<br>p=0.001</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  The interaction is positive throughout — pointing in the direction the "communication
-  substitutes for experience mismatch" hypothesis predicts — but is not statistically
-  significant for any of the three culture measures (p = 0.23–0.34). The experience-gap main
-  effect itself is negative and marginally significant (p≈0.07–0.08): teams with a bigger
-  tenure mismatch between teammates do somewhat worse on average, independent of culture.
-  So while the direction is consistent with the hypothesis, there isn't enough statistical
-  power here to say cultural alignment specifically compensates for an experience mismatch —
-  this is a different (and so far null) result from Table 6a's finding that cultural
-  advantage grows with a team's own average experience.
-</p>
-
-<h4>Table 6b robustness — adding Culture × exp_gap_dm² &nbsp;|&nbsp; N = 3,728</h4>
-<p>
-  Adds a quadratic interaction (Culture × exp_gap_dm²) and its corresponding control
-  (exp_gap_dm²) alongside the linear terms above, per the same "add the squared interaction
-  as a robustness check" request applied to Table 6a.
-</p>
-<table>
-  <thead>
-    <tr><th style="width:40%">Variable</th>
-        <th class="num">(1) Same Nationality</th>
-        <th class="num">(2) Same Language</th>
-        <th class="num">(3) Lang. Proximity</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Culture (C) — mean gap</td>
-        <td class="num">+0.0394<sup>**</sup></td>
-        <td class="num">+0.0416<sup>**</sup></td>
-        <td class="num" style="color:blue">+0.0429<sup>*</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0194)<br>p=0.042</td>
-        <td class="num">(0.0192)<br>p=0.030</td>
-        <td class="num" style="color:blue">(0.0249)<br>p=0.085</td></tr>
-    <tr><td>C × exp_gap_dm</td>
-        <td class="num">+0.0039</td>
-        <td class="num">+0.0030</td>
-        <td class="num" style="color:blue">+0.0017</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0044)<br>p=0.372</td>
-        <td class="num">(0.0043)<br>p=0.485</td>
-        <td class="num" style="color:blue">(0.0056)<br>p=0.764</td></tr>
-    <tr><td>C × exp_gap_dm² (quadratic)</td>
-        <td class="num">−0.0001</td>
-        <td class="num">+0.0001</td>
-        <td class="num" style="color:blue">+0.0002</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0005)<br>p=0.790</td>
-        <td class="num">(0.0005)<br>p=0.763</td>
-        <td class="num" style="color:blue">(0.0007)<br>p=0.732</td></tr>
-    <tr><td>exp_gap_dm (main)</td>
-        <td class="num">−0.0030</td>
-        <td class="num">−0.0032</td>
-        <td class="num" style="color:blue">−0.0025</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0029)<br>p=0.293</td>
-        <td class="num">(0.0035)<br>p=0.351</td>
-        <td class="num" style="color:blue">(0.0045)<br>p=0.580</td></tr>
-    <tr><td>exp_gap_dm² (quadratic control)</td>
-        <td class="num">−0.0001</td>
-        <td class="num">−0.0002</td>
-        <td class="num">−0.0003</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0004)<br>p=0.787</td>
-        <td class="num">(0.0004)<br>p=0.584</td>
-        <td class="num">(0.0004)<br>p=0.414</td></tr>
-    <tr><td>Team avg. doubles rank</td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td>
-        <td class="num">−0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Opponent avg. doubles rank</td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td>
-        <td class="num">+0.0007<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td>
-        <td class="num">(0.0001)<br>p&lt;0.001</td></tr>
-    <tr><td>Top-100 singles player</td>
-        <td class="num">−0.0072</td>
-        <td class="num">−0.0058</td>
-        <td class="num">−0.0050</td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0314)<br>p=0.820</td>
-        <td class="num">(0.0314)<br>p=0.855</td>
-        <td class="num">(0.0314)<br>p=0.874</td></tr>
-    <tr><td>Team avg. yrs since turning pro</td>
-        <td class="num">+0.0052<sup>***</sup></td>
-        <td class="num">+0.0053<sup>***</sup></td>
-        <td class="num">+0.0052<sup>***</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0019)<br>p=0.006</td>
-        <td class="num">(0.0018)<br>p=0.004</td>
-        <td class="num">(0.0018)<br>p=0.005</td></tr>
-    <tr><td>Yrs since turning pro, squared</td>
-        <td class="num">−0.0007<sup>**</sup></td>
-        <td class="num">−0.0007<sup>**</sup></td>
-        <td class="num">−0.0007<sup>**</sup></td></tr>
-    <tr class="se"><td></td>
-        <td class="num">(0.0003)<br>p=0.019</td>
-        <td class="num">(0.0003)<br>p=0.018</td>
-        <td class="num">(0.0003)<br>p=0.019</td></tr>
-    <tr class="bg"><td>Pseudo-R²</td>
-        <td class="num">0.097</td><td class="num">0.098</td><td class="num">0.097</td></tr>
-    <tr><td>N</td>
-        <td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
-  </tbody>
-</table>
-<p class="note">
-  The quadratic interaction and quadratic gap control are both small and insignificant
-  throughout (p &gt; 0.55), and the linear interaction stays positive but insignificant,
-  matching the main spec's conclusion — no curved relationship being masked, and no evidence
-  that cultural homophily specifically compensates for an experience mismatch within a team.
-</p>
-
-<h2>6. Partner Selection: Testing the Sorting Concern</h2>
 <p>
   The regressions above estimate the effect of cultural homophily on <em>performance</em>,
   conditional on a partnership having already formed. A separate concern is <em>selection</em>:
@@ -1653,8 +487,8 @@
   `rank_mean` is built from). <strong>Random-matching benchmark</strong>: for each
   tournament-year, the closed-form expected rate under random pairing of that event's actual
   field, Σ<sub>pairs</sub> 1[same country] / C(<em>n</em>,2) — and the parallel calculation
-  for same-language and ling_prox, using the same CEPII `comlang_off`/`comlang_ethno`
-  country-pair lookup that `same_language`/`ling_prox` are themselves built from (so the
+  for same-language and ling_prox, using the same country-pair lookups that `same_language` (CEPII `comlang_off`) and
+  `ling_prox` (prox1) are themselves built from (so the
   benchmark is on the identical scale as the actual rate, not a different measure). This is
   a closed-form expectation, not a simulation — deterministic and exactly reproducible.
   Missing country pairs not covered by the CEPII table (mostly very small nations) are
@@ -1721,7 +555,8 @@
   partner choice.
 </p>
 
-<h3>6.1 Direct test: does a player's own ranking predict partner-culture similarity?</h3>
+<h3>5.2 Player ranking and partner selection (paper Table 9, Spec 1: own ranking)</h3>
+
 <p>
   The bracket comparison above is a threshold test (top-50, top-100 vs. the field); this
   tests the same mechanism continuously. Each of the two players in a partnership is treated
@@ -1782,7 +617,8 @@
   available in their own federation or language community.
 </p>
 
-<h3>6.2 Extended specification: field composition</h3>
+<h3>5.2 (cont.) Field composition (paper Table 9, Specs 2–3)</h3>
+
 <p>
   Section 6.1's <code>own_rank</code>-only spec doesn't account for the cultural composition
   of the tournament field a player is drawn from, which varies by tournament-year and could
@@ -1863,6 +699,410 @@
   its Spec 2 magnitude. Own ranking therefore predicts partner similarity <em>in addition
   to</em>, not merely <em>because of</em>, the cultural composition of the field a player
   happens to be drawn from.
+</p>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2>Appendix A. Alternative Measures of Linguistic Proximity</h2>
+<p>
+  The main text uses <code>prox1</code> (Melitz &amp; Toubal 2014). Here it is replaced by
+  (1) the CEPII binary <code>comlang_ethno</code>, (2) the PSW (2024) inverted tree distance, and
+  (3) the PSW (2024) cognate-based proximity. Same specifications as the corresponding main tables.
+</p>
+<h3>Table 10 (Appendix A3) — Match win (cf. Table 3)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) CEPII binary</th><th class="num">(2) PSW tree</th><th class="num">(3) PSW cognate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0380<sup>**</sup></td><td class="num">+0.0648<sup>***</sup></td><td class="num">+0.0719<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0157)</td><td class="num">(0.0231)</td><td class="num">(0.0231)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0026</td><td class="num">−0.0038</td><td class="num">−0.0034</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0315)</td><td class="num">(0.0314)</td><td class="num">(0.0315)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0042<sup>**</sup></td><td class="num">+0.0046<sup>***</sup></td><td class="num">+0.0047<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0017)</td><td class="num">(0.0017)</td><td class="num">(0.0017)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0002)</td><td class="num">(0.0002)</td><td class="num">(0.0002)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same specification as Table 3.
+</p>
+<h3>Table 11 (Appendix A4) — Tiebreak win (cf. Table 5)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) CEPII binary</th><th class="num">(2) PSW tree</th><th class="num">(3) PSW cognate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0031</td><td class="num">+0.0592<sup>*</sup></td><td class="num">+0.0572<sup>*</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0217)</td><td class="num">(0.0312)</td><td class="num">(0.0321)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0003<sup>***</sup></td><td class="num">−0.0003<sup>***</sup></td><td class="num">−0.0003<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0003<sup>***</sup></td><td class="num">+0.0003<sup>***</sup></td><td class="num">+0.0003<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0645</td><td class="num">−0.0684</td><td class="num">−0.0677</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0427)</td><td class="num">(0.0428)</td><td class="num">(0.0428)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0022</td><td class="num">+0.0029</td><td class="num">+0.0029</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0021)</td><td class="num">(0.0022)</td><td class="num">(0.0022)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">+0.0001</td><td class="num">+0.0000</td><td class="num">+0.0000</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0003)</td><td class="num">(0.0003)</td><td class="num">(0.0003)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.013</td><td class="num">0.014</td><td class="num">0.014</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">2,354</td><td class="num">2,354</td><td class="num">2,354</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same specification as Table 5.
+</p>
+<h3>Table 12 (Appendix A5) — Results across playing surfaces (cf. Table 4)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1a) Binary grass</th><th class="num">(1b) Binary clay</th><th class="num">(2a) Tree grass</th><th class="num">(2b) Tree clay</th><th class="num">(3a) Cognate grass</th><th class="num">(3b) Cognate clay</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0369<sup>**</sup></td><td class="num">+0.0365<sup>**</sup></td><td class="num">+0.0687<sup>***</sup></td><td class="num">+0.0610<sup>**</sup></td><td class="num">+0.0751<sup>***</sup></td><td class="num">+0.0708<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0176)</td><td class="num">(0.0181)</td><td class="num">(0.0256)</td><td class="num">(0.0268)</td><td class="num">(0.0257)</td><td class="num">(0.0268)</td></tr>
+    <tr><td>Surface</td><td class="num">−0.0003</td><td class="num">−0.0032</td><td class="num">+0.0148</td><td class="num">−0.0083</td><td class="num">+0.0133</td><td class="num">−0.0018</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0209)</td><td class="num">(0.0195)</td><td class="num">(0.0337)</td><td class="num">(0.0308)</td><td class="num">(0.0340)</td><td class="num">(0.0314)</td></tr>
+    <tr><td>C × Surface</td><td class="num">+0.0045</td><td class="num">+0.0051</td><td class="num">−0.0197</td><td class="num">+0.0124</td><td class="num">−0.0171</td><td class="num">+0.0021</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0364)</td><td class="num">(0.0344)</td><td class="num">(0.0539)</td><td class="num">(0.0492)</td><td class="num">(0.0536)</td><td class="num">(0.0495)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same specification as Table 4.
+</p>
+<h3>Table 13 (Appendix A6) — Culture × professional years (cf. Table 6)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) CEPII binary</th><th class="num">(2) PSW tree</th><th class="num">(3) PSW cognate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0353<sup>**</sup></td><td class="num">+0.0642<sup>***</sup></td><td class="num">+0.0705<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0156)</td><td class="num">(0.0230)</td><td class="num">(0.0231)</td></tr>
+    <tr><td>C × exp_mean_dm</td><td class="num">+0.0069<sup>**</sup></td><td class="num">+0.0048</td><td class="num">+0.0053</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0032)</td><td class="num">(0.0047)</td><td class="num">(0.0047)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same specification as Table 6. The only qualitative difference from the main text: the binary measure's interaction is significant, the continuous measures' are not.
+</p>
+<h3>Table 14 (Appendix A6b) — Culture × within-team experience gap (cf. Table 7)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) CEPII binary</th><th class="num">(2) PSW tree</th><th class="num">(3) PSW cognate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0370<sup>**</sup></td><td class="num">+0.0620<sup>***</sup></td><td class="num">+0.0690<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0157)</td><td class="num">(0.0231)</td><td class="num">(0.0231)</td></tr>
+    <tr><td>C × exp_gap_dm</td><td class="num">+0.0038</td><td class="num">+0.0052</td><td class="num">+0.0052</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0032)</td><td class="num">(0.0048)</td><td class="num">(0.0047)</td></tr>
+    <tr><td>exp_gap_dm (main)</td><td class="num">−0.0046<sup>*</sup></td><td class="num">−0.0055</td><td class="num">−0.0055</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0025)</td><td class="num">(0.0034)</td><td class="num">(0.0033)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0059</td><td class="num">−0.0068</td><td class="num">−0.0063</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0314)</td><td class="num">(0.0313)</td><td class="num">(0.0314)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0050<sup>***</sup></td><td class="num">+0.0051<sup>***</sup></td><td class="num">+0.0052<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0018)</td><td class="num">(0.0018)</td><td class="num">(0.0018)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0002)</td><td class="num">(0.0002)</td><td class="num">(0.0002)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.098</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same specification as Table 7.
+</p>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2>Appendix B. Robustness to Double-Counting (paper Table 15)</h2>
+<p>
+  Per Lingqing's 2026-08-18 email: each match (Table 3) or tiebreak (Table 5) contributes
+  <strong>two</strong> team-rows that are mechanically linked — a win for one team is a loss
+  for the other, so the two rows are not independent draws. The main Tables 3 and 5 already
+  address this via SE clustered by <code>match_id</code> (the project spec from the start).
+  Two further checks were requested, both run here for both outcomes:
+</p>
+<ul>
+  <li><strong>No-intercept spec</strong>: keep both rows, drop the global intercept and give
+    tournament×year FE full-rank (all-levels) dummies instead of the usual
+    intercept + reference-dropped dummies. This spans the identical model as the baseline —
+    same column space, same fitted probabilities — so it is a <em>verification</em>, not a
+    new specification.</li>
+  <li><strong>Random-one-team spec</strong>: for each match (Table 3) / each specific tiebreak
+    (Table 5), keep only one team's row via a coin flip, removing the mechanical
+    complementarity entirely. Repeated over 100 random seeds, since any single draw is
+    arbitrary. Robust (HC1) SE for Table 3 (exactly one row per match after de-duplication, so
+    no clustering unit remains); SE stays clustered by <code>match_id</code> for Table 5 (a
+    match can still contribute more than one tiebreak-row after de-duplication).</li>
+</ul>
+
+<h3>No-intercept check: exact reparameterization, as expected</h3>
+<p>
+  The no-intercept spec reproduces Table 3 and Table 5 <strong>exactly</strong> — same AMEs,
+  same SEs, same p-values, same log-likelihood to three decimals (e.g. same-nationality
+  match-win LL = −2335.757 under both parameterizations). Dropping the intercept changes
+  nothing here; it is confirmed to be a pure relabeling of the same fixed-effects structure,
+  not an alternative model.
+</p>
+
+<h3>Random-one-team check: same direction, weaker power (as expected from halving N)</h3>
+<table>
+  <thead>
+    <tr><th style="width:20%">Outcome</th><th>Culture measure</th>
+        <th class="num">Baseline AME</th>
+        <th class="num">Random-one: mean AME (range, 100 seeds)</th>
+        <th class="num">Significant (p&lt;.05)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="3">Match win<br><span class="se">(N=1,864 per draw)</span></td>
+        <td>Same nationality</td><td class="num">+0.0361<sup>**</sup></td>
+        <td class="num">+0.0324&nbsp;[−0.0081,&nbsp;+0.0812]</td><td class="num">20/100</td></tr>
+    <tr><td>Same language</td><td class="num" style="color:blue">+0.0420<sup>***</sup></td>
+        <td class="num" style="color:blue">+0.0387&nbsp;[−0.0034,&nbsp;+0.0847]</td><td class="num" style="color:blue">39/100</td></tr>
+    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0501<sup>**</sup></td>
+        <td class="num">+0.0477&nbsp;[+0.0010,&nbsp;+0.1057]</td><td class="num">32/100</td></tr>
+    <tr><td rowspan="3">Tiebreak win<br><span class="se">(N≈1,177 per draw)</span></td>
+        <td>Same nationality</td><td class="num">+0.0308 (n.s.)</td>
+        <td class="num">+0.0304&nbsp;[−0.0305,&nbsp;+0.0746]</td><td class="num">7/100</td></tr>
+    <tr><td>Same language</td><td class="num" style="color:blue">+0.0087 (n.s.)</td>
+        <td class="num" style="color:blue">+0.0077&nbsp;[−0.0419,&nbsp;+0.0677]</td><td class="num">3/100</td></tr>
+    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0388 (n.s.)</td>
+        <td class="num">+0.0381&nbsp;[−0.0399,&nbsp;+0.1175]</td><td class="num">8/100</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  All 100 tiebreak seeds converge in every spec (no singular-Hessian failures with the
+  corrected, qualifying-round-excluded tiebreak panel). The linguistic-proximity rows use the
+  continuous <code>prox1</code> measure (as in <code>main.tex</code>), so their baseline is the
+  <code>prox1</code> AME (+0.0501 match win, +0.0388 tiebreak), not the binary column-(3)
+  estimate in Tables 3 and 5 above. An earlier 10-seed version of this check (seeds 0–9) happened
+  to draw favourably (e.g. same-nationality mean +0.0466, 5/10 significant); the 100-seed
+  version reported here is the more reliable summary.
+</p>
+<p class="note">
+  <strong>Note on cross-checking against Stata:</strong> the no-intercept check above is a
+  deterministic reparameterization and reproduces exactly in Stata (same AMEs, same LL to
+  three decimals). The random-one-team draws, however, use each engine's own RNG (Stata's
+  native generator vs. numpy's <code>default_rng</code>), so a given seed does not select
+  the same rows in both — the specific mean AMEs, ranges, and per-seed significance counts
+  reported here are Python-run numbers and are not expected to reproduce bit-for-bit in
+  Stata. Re-running the check in Stata (2026-08-19) confirms the same qualitative pattern —
+  match-win estimates stay positive-signed with reduced power, and the tiebreak result stays
+  null throughout — but with different individual draws (e.g. Stata hit zero convergence
+  failures across its 10 tiebreak seeds). Since the tiebreak baseline itself is a null
+  estimate, any sign wobble across engines is noise around zero, not a disagreement about the
+  finding. The Stata block now also runs 100 seeds and needs to be re-run for the cross-check.
+</p>
+<p class="note">
+  Every match-win mean AME stays positive and close to its baseline (0.0324 vs 0.0361,
+  0.0387 vs 0.0420, 0.0477 vs 0.0501) — there is no evidence the two-rows-per-match design
+  was manufacturing the effect. What changes is <strong>power</strong>: halving the sample
+  inflates the mean SE by almost exactly √2 (0.0230 vs 0.0164 for same nationality, 0.0221
+  vs 0.0157 for same language, 0.0283 vs 0.0202 for prox1), so individual draws reach the 5%
+  level in only 20–39% of cases — least often for same nationality, already the weakest of
+  the three measures at p=0.028 in the full sample, most often for same language (p=0.007
+  at baseline). The tiebreak table's null result stays null
+  either way. <strong>Conclusion:</strong> the stacked-both-rows + match-clustered design
+  already used throughout this report is the correct and more efficient choice — the
+  standard fix in the paired/matched-data literature — and the random-one-team check
+  supports rather than overturns it.
+</p>
+
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2>Appendix C. Disentangling Nationality from Language (paper Table 16)</h2>
+<p>
+  Every same-nationality partnership in the sample also shares an official language, so the two
+  binary measures define three mutually exclusive categories. Reference category: different
+  nationality and different language. Same controls, FE and clustering as Table 3.
+</p>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">Match win</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>δ<sub>1</sub>: different nationality, same language</td><td class="num">+0.0353</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0227)</td></tr>
+    <tr><td>δ<sub>2</sub>: same nationality, same language</td><td class="num">+0.0449<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0173)</td></tr>
+    <tr><td>δ<sub>2</sub> − δ<sub>1</sub></td><td class="num">+0.0096</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0237)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. p-values: δ<sub>1</sub> 0.119, δ<sub>2</sub> 0.010, δ<sub>2</sub> − δ<sub>1</sub> 0.687. Category sizes and raw win rates: same_nat_same_lang: N=1,534   win rate=0.4896; diff_nat_same_lang: N=575   win rate=0.5565; diff_nat_diff_lang: N=1,619   win rate=0.4898.
+</p>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2>D. Additional Checks (not in the paper)</h2>
+<h3>D.1 Player fixed effects (added 2026-11-28)</h3>
+
+<p>
+  Same-culture pairs may differ from mixed pairs in unobserved, persistent player
+  characteristics (talent beyond ranking, style, familiarity with compatriots). Player fixed
+  effects remove anything constant about a player: the culture coefficient is then identified
+  only from players observed with both culturally similar and dissimilar partners across
+  tournaments. LPM (logit with ~540 player dummies suffers from the incidental-parameters
+  problem) with one dummy per player (=1 if in the team), plus Table 3's controls and FE,
+  SE clustered by match. Column (1) is the same LPM without player FE.
+  <span class="se">541 distinct players; 455 appear more than once (median 6 appearances).</span>
+</p>
+<table>
+  <thead>
+    <tr><th>Culture measure</th><th class="num">(1) LPM, no player FE</th>
+        <th class="num">(2) LPM + player FE</th><th class="num">p in (2)</th>
+        <th class="num">Players with within-player variation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Same nationality</td><td class="num">+0.0330<sup>**</sup> <span class="se">(0.0164)</span></td>
+        <td class="num">+0.0232 <span class="se">(0.0321)</span></td><td class="num">0.469</td>
+        <td class="num">241</td></tr>
+    <tr><td>Same language</td><td class="num">+0.0423<sup>***</sup> <span class="se">(0.0159)</span></td>
+        <td class="num">+0.0346 <span class="se">(0.0297)</span></td><td class="num">0.245</td>
+        <td class="num">260</td></tr>
+    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0494<sup>**</sup> <span class="se">(0.0204)</span></td>
+        <td class="num">−0.0016 <span class="se">(0.0411)</span></td><td class="num">0.969</td>
+        <td class="num">310</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  N = 3,728 team-obs in every column; R² rises from 0.116 to 0.285 with player FE. With player
+  fixed effects, none of the three associations is significant. For nationality and language
+  the point estimates keep roughly 70–80% of their size while the standard errors double; for
+  linguistic proximity the estimate falls to zero. The main result is therefore not robust to
+  player fixed effects: it cannot be distinguished from persistent differences between the
+  players who form same-culture partnerships, although the within-player estimates are
+  imprecise and also cannot rule out effects of the Table 3 size for nationality and language.
+</p>
+
+<h3>D.2 Age at tournament instead of professional years</h3>
+<p>Age and professional years are near-collinear proxies for career maturity (correlation 0.83), so age replaces experience rather than being added to it.</p>
+<h3>Match win, age instead of professional years (cf. Table 3)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0332<sup>**</sup></td><td class="num">+0.0410<sup>***</sup></td><td class="num">+0.0464<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0164)</td><td class="num">(0.0158)</td><td class="num">(0.0204)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">+0.0077</td><td class="num">+0.0083</td><td class="num">+0.0088</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0313)</td><td class="num">(0.0313)</td><td class="num">(0.0313)</td></tr>
+    <tr><td>Team avg. age at tournament</td><td class="num">+0.0053<sup>**</sup></td><td class="num">+0.0051<sup>**</sup></td><td class="num">+0.0052<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0023)</td><td class="num">(0.0023)</td><td class="num">(0.0023)</td></tr>
+    <tr><td>Team avg. age²</td><td class="num">−0.0005</td><td class="num">−0.0005</td><td class="num">−0.0005</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0004)</td><td class="num">(0.0004)</td><td class="num">(0.0004)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.094</td><td class="num">0.094</td><td class="num">0.094</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same sample, FE and clustering as Table 3.
+</p>
+<h3>Match win, age and professional years together (diagnostic only)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0376<sup>**</sup></td><td class="num">+0.0429<sup>***</sup></td><td class="num">+0.0520<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0165)</td><td class="num">(0.0158)</td><td class="num">(0.0204)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td><td class="num">+0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0025</td><td class="num">−0.0016</td><td class="num">−0.0013</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0315)</td><td class="num">(0.0316)</td><td class="num">(0.0315)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0028</td><td class="num">+0.0027</td><td class="num">+0.0026</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0029)</td><td class="num">(0.0029)</td><td class="num">(0.0029)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0009<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0003)</td><td class="num">(0.0003)</td><td class="num">(0.0003)</td></tr>
+    <tr><td>Team avg. age at tournament</td><td class="num">+0.0026</td><td class="num">+0.0024</td><td class="num">+0.0026</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0040)</td><td class="num">(0.0040)</td><td class="num">(0.0040)</td></tr>
+    <tr><td>Team avg. age²</td><td class="num">+0.0001</td><td class="num">+0.0001</td><td class="num">+0.0002</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0004)</td><td class="num">(0.0004)</td><td class="num">(0.0004)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.096</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Entering both destabilises each tenure term; shown only to document why they are estimated separately.
+</p>
+<h3>Tiebreak win, age instead of professional years (cf. Table 5)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0253</td><td class="num">+0.0049</td><td class="num">+0.0338</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0227)</td><td class="num">(0.0220)</td><td class="num">(0.0278)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0003<sup>***</sup></td><td class="num">−0.0003<sup>***</sup></td><td class="num">−0.0003<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0003<sup>***</sup></td><td class="num">+0.0003<sup>***</sup></td><td class="num">+0.0003<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0691</td><td class="num">−0.0673</td><td class="num">−0.0688</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0428)</td><td class="num">(0.0428)</td><td class="num">(0.0428)</td></tr>
+    <tr><td>Team avg. age at tournament</td><td class="num">−0.0002</td><td class="num">−0.0009</td><td class="num">−0.0004</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0030)</td><td class="num">(0.0030)</td><td class="num">(0.0030)</td></tr>
+    <tr><td>Team avg. age²</td><td class="num">+0.0002</td><td class="num">+0.0002</td><td class="num">+0.0002</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0005)</td><td class="num">(0.0005)</td><td class="num">(0.0005)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.013</td><td class="num">0.012</td><td class="num">0.013</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">2,354</td><td class="num">2,354</td><td class="num">2,354</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Same sample, FE and clustering as Table 5.
+</p>
+<h3>D.3 Culture × Hofstede individualism</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0293<sup>*</sup></td><td class="num">+0.0363<sup>**</sup></td><td class="num">+0.0415<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0167)</td><td class="num">(0.0163)</td><td class="num">(0.0209)</td></tr>
+    <tr><td>Team individualism (IC, demeaned)</td><td class="num">+0.0011</td><td class="num">+0.0006</td><td class="num">+0.0011</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0006)</td><td class="num">(0.0008)</td><td class="num">(0.0010)</td></tr>
+    <tr><td>C × IC</td><td class="num">−0.0005</td><td class="num">+0.0003</td><td class="num">−0.0003</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0008)</td><td class="num">(0.0009)</td><td class="num">(0.0012)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. IC = team average Hofstede individualism (IDV), demeaned (mean 62.98, SD 20.85). Same controls and FE as Table 3.
+</p>
+<h3>D.3 robustness: dropping Tier-2 Hofstede proxy countries</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0206</td><td class="num">+0.0301<sup>*</sup></td><td class="num">+0.0326</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0171)</td><td class="num">(0.0167)</td><td class="num">(0.0216)</td></tr>
+    <tr><td>Team individualism (IC, demeaned)</td><td class="num">+0.0007</td><td class="num">−0.0000</td><td class="num">+0.0001</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0006)</td><td class="num">(0.0008)</td><td class="num">(0.0011)</td></tr>
+    <tr><td>C × IC</td><td class="num">+0.0001</td><td class="num">+0.0009</td><td class="num">+0.0008</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0008)</td><td class="num">(0.0009)</td><td class="num">(0.0013)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.097</td><td class="num">0.098</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,577</td><td class="num">3,577</td><td class="num">3,577</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Drops 151 team-obs whose Hofstede score is a proxy from a neighbouring country.
 </p>
 
 </body>
