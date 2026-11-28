@@ -20,7 +20,15 @@
 
 capture log close _all
 set more off
-cd "C:\Users\aldi\Documents\GitHub\tennis-homophily"
+* Project root for the current Windows user (mirrors getuser() in homophily.ipynb)
+local root "C:/Users/`c(username)'/Documents/GitHub/tennis-homophily"
+capture cd "`root'"
+if _rc {
+    display as error "Project folder not found: `root'"
+    display as error "Edit the local root above to point to your copy of tennis-homophily."
+    exit 601
+}
+display "Project root: `root'"
 clear
 
 import excel using "data/atp/men_matches_with_ranks_cleaned.xlsx", sheet("players_list") firstrow clear
@@ -1299,6 +1307,69 @@ foreach cvar in same_country same_language ling_prox {
 restore
 
 * ─────────────────────────────────────────────────────────────────────────────
+* TABLE 3-PFE: MATCH WIN — LPM WITH PLAYER FIXED EFFECTS (added 2026-11-28)
+* Identification from within-player variation: the same player observed with culturally
+* similar and dissimilar partners across tournaments. One dummy per player (=1 if the player
+* is in the team), on top of the Table 3 controls and FE. LPM, not logit (incidental
+* parameters with ~540 player dummies). Player keys come from data/atp/team_gs_players.csv,
+* exported by homophily.ipynb (Table 3-PFE cell) using the same player key as Section 8
+* (first initial + surname + iso3). Column (1) is the same LPM without player FE.
+* ─────────────────────────────────────────────────────────────────────────────
+display ""
+display "=== TABLE 3-PFE. Match Win — LPM with player fixed effects ==="
+display ""
+
+* ~541 player dummies + FE + controls ~ 590 regressors: above the default matsize of 400
+* in Stata 15 and earlier (800 is the Stata/IC maximum; ignored in Stata 16+, where
+* matsize no longer exists).
+capture set matsize 800
+
+preserve
+tempfile pfe_keys pfe_ids pfe_a
+import delimited "data/atp/team_gs_players.csv", clear varnames(1) stringcols(3 4)
+destring match_id win, replace
+save `pfe_keys'
+
+* one numeric id per distinct player, common to both teammate slots
+keep p1_key
+rename p1_key p_key
+save `pfe_a'
+use `pfe_keys', clear
+keep p2_key
+rename p2_key p_key
+append using `pfe_a'
+duplicates drop
+sort p_key
+generate long pid = _n
+save `pfe_ids'
+local n_players = _N
+restore
+
+preserve
+merge 1:1 match_id win using `pfe_keys', assert(match) nogenerate
+rename p1_key p_key
+merge m:1 p_key using `pfe_ids', keep(match) nogenerate
+rename (p_key pid) (p1_key p1id)
+rename p2_key p_key
+merge m:1 p_key using `pfe_ids', keep(match) nogenerate
+rename (p_key pid) (p2_key p2id)
+display "Distinct players: `n_players'"
+forvalues k = 1/`n_players' {
+    quietly generate byte pd`k' = (p1id == `k' | p2id == `k')
+}
+
+foreach cvar in same_country same_language ling_prox {
+    display ""
+    display "--- `cvar' ---"
+    display "(1) LPM, no player FE"
+    regress win `cvar' rank_mean opp_rank_mean single_top100 exp_mean_dm exp_mean_dm_sq i.ty i.stage_code, vce(cluster match_id)
+    display "(2) LPM + player FE"
+    quietly regress win `cvar' rank_mean opp_rank_mean single_top100 exp_mean_dm exp_mean_dm_sq i.ty i.stage_code pd*, vce(cluster match_id)
+    display "    `cvar': b=" %7.4f _b[`cvar'] "  se=" %7.4f _se[`cvar'] "  p=" %5.3f 2*ttail(e(df_r), abs(_b[`cvar']/_se[`cvar'])) "  N=" e(N) "  R2=" %5.3f e(r2)
+}
+restore
+
+* ─────────────────────────────────────────────────────────────────────────────
 * TABLE 5 ROBUSTNESS: tournament x year FE restored, interaction only, no separate
 * surface main effect (per reviewer request 2026-08-11). Mirror image of the main Table 5
 * spec's tradeoff: T x Y FE comes back, but the surface main effect can no longer be
@@ -1736,7 +1807,47 @@ restore
 
 
 display ""
-display "Section 7 complete: Tiebreak win regressions (Table 4, Table 4-AGE, Table 4-NOINT, Table 4-RANDONE)."
+* ─────────────────────────────────────────────────────────────────────────────
+* TABLE 4-DIFF: IS THE TIEBREAK EFFECT DIFFERENT FROM THE MATCH EFFECT? (added 2026-11-28)
+* Stacked LPM cross-check only: match rows (team_gs_panel.csv) + tiebreak rows (this panel),
+* every regressor and FE interacted with a tiebreak dummy, SE clustered by match. The
+* coefficient on 1.tb#c.culture is the tiebreak-minus-match difference. The notebook's
+* primary version of this test (cluster bootstrap of the logit AME difference) is Python-only.
+* ─────────────────────────────────────────────────────────────────────────────
+display ""
+display "=== TABLE 4-DIFF. Stacked LPM: culture x tiebreak interaction ==="
+
+preserve
+decode tournament, generate(tourn_s)
+keep match_id won_tb same_country same_language ling_prox rank_mean opp_rank_mean single_top100 exp_mean_dm exp_mean_dm_sq stage_code tourn_s year
+rename won_tb y
+generate byte tb = 1
+tempfile tbstack
+save `tbstack'
+
+import delimited "data/atp/team_gs_panel.csv", clear
+destring match_id win same_country same_language ling_prox rank_mean opp_rank_mean single_top100 exp_mean stage_code year, replace force
+replace stage_code = 0 if missing(stage_code)
+replace exp_mean = 1 if missing(exp_mean)
+quietly summarize exp_mean
+generate double exp_mean_dm_m = exp_mean - r(mean)
+capture drop exp_mean_dm exp_mean_dm_sq
+rename exp_mean_dm_m exp_mean_dm
+generate double exp_mean_dm_sq = exp_mean_dm ^ 2
+rename tournament tourn_s
+rename win y
+keep match_id y same_country same_language ling_prox rank_mean opp_rank_mean single_top100 exp_mean_dm exp_mean_dm_sq stage_code tourn_s year
+generate byte tb = 0
+append using `tbstack'
+egen ty2 = group(tourn_s year)
+
+foreach cvar in same_country same_language ling_prox {
+    quietly regress y i.tb##(c.`cvar' c.rank_mean c.opp_rank_mean c.single_top100 c.exp_mean_dm c.exp_mean_dm_sq i.ty2 i.stage_code), vce(cluster match_id)
+    display "`cvar': match coef=" %7.4f _b[`cvar'] "  culture x tiebreak=" %7.4f _b[1.tb#c.`cvar'] "  se=" %7.4f _se[1.tb#c.`cvar'] "  p=" %5.3f 2*ttail(e(df_r), abs(_b[1.tb#c.`cvar']/_se[1.tb#c.`cvar']))
+}
+restore
+
+display "Section 7 complete: Tiebreak win regressions (Table 4, Table 4-AGE, Table 4-NOINT, Table 4-RANDONE, Table 4-DIFF)."
 
 * ═══════════════════════════════════════════════════════════════════════════════
 

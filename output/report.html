@@ -741,6 +741,81 @@
   supports rather than overturns it.
 </p>
 
+<h2>4.5 Is the Tiebreak Effect Different from the Match Effect? (added 2026-11-28)</h2>
+<p>
+  Table 4's tiebreak AMEs are insignificant, but that alone does not show the association is
+  <em>smaller</em> in tiebreaks than in matches. This tests the difference directly:
+  (a) a cluster bootstrap over matches (B = 300), re-estimating both the Table 3 and Table 4
+  logits in each draw and recording the difference in AMEs (whole matches are resampled, so the
+  correlation between a match's team-rows and its tiebreak-rows is kept); (b) a stacked LPM of
+  match and tiebreak rows, every regressor and FE interacted with a tiebreak dummy, clustered by
+  match.
+</p>
+<table>
+  <thead>
+    <tr><th>Culture measure</th><th class="num">Match AME</th><th class="num">Tiebreak AME</th>
+        <th class="num">Difference (bootstrap SE)</th><th class="num">p</th>
+        <th class="num">LPM culture × tiebreak (SE)</th><th class="num">p</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Same nationality</td><td class="num">+0.0361</td><td class="num">+0.0308</td>
+        <td class="num">+0.0053 (0.0212)</td><td class="num">0.803</td>
+        <td class="num">−0.0025 (0.0202)</td><td class="num">0.902</td></tr>
+    <tr><td>Same language</td><td class="num">+0.0420</td><td class="num">+0.0087</td>
+        <td class="num">+0.0333 (0.0201)</td><td class="num">0.097</td>
+        <td class="num">−0.0337 (0.0200)</td><td class="num">0.092</td></tr>
+    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0501</td><td class="num">+0.0388</td>
+        <td class="num">+0.0113 (0.0262)</td><td class="num">0.665</td>
+        <td class="num">−0.0108 (0.0253)</td><td class="num">0.670</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  The difference is not significant for nationality or linguistic proximity, and only
+  marginally so (10% level) for shared language. The tiebreak data are therefore consistent
+  with an association of similar size to the match-level one; the evidence supports "not
+  detectable in tiebreaks", not "disappears in tiebreaks". Bootstrap: 300/300 draws
+  converged, seed 20261126. The Stata file replicates the stacked-LPM column only.
+</p>
+
+<h2>4.6 Player Fixed Effects (added 2026-11-28)</h2>
+<p>
+  Same-culture pairs may differ from mixed pairs in unobserved, persistent player
+  characteristics (talent beyond ranking, style, familiarity with compatriots). Player fixed
+  effects remove anything constant about a player: the culture coefficient is then identified
+  only from players observed with both culturally similar and dissimilar partners across
+  tournaments. LPM (logit with ~540 player dummies suffers from the incidental-parameters
+  problem) with one dummy per player (=1 if in the team), plus Table 3's controls and FE,
+  SE clustered by match. Column (1) is the same LPM without player FE.
+  <span class="se">541 distinct players; 455 appear more than once (median 6 appearances).</span>
+</p>
+<table>
+  <thead>
+    <tr><th>Culture measure</th><th class="num">(1) LPM, no player FE</th>
+        <th class="num">(2) LPM + player FE</th><th class="num">p in (2)</th>
+        <th class="num">Players with within-player variation</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Same nationality</td><td class="num">+0.0330<sup>**</sup> <span class="se">(0.0164)</span></td>
+        <td class="num">+0.0232 <span class="se">(0.0321)</span></td><td class="num">0.469</td>
+        <td class="num">241</td></tr>
+    <tr><td>Same language</td><td class="num">+0.0423<sup>***</sup> <span class="se">(0.0159)</span></td>
+        <td class="num">+0.0346 <span class="se">(0.0297)</span></td><td class="num">0.245</td>
+        <td class="num">260</td></tr>
+    <tr><td>Lang. proximity (prox1)</td><td class="num">+0.0494<sup>**</sup> <span class="se">(0.0204)</span></td>
+        <td class="num">−0.0016 <span class="se">(0.0411)</span></td><td class="num">0.969</td>
+        <td class="num">310</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  N = 3,728 team-obs in every column; R² rises from 0.116 to 0.285 with player FE. With player
+  fixed effects, none of the three associations is significant. For nationality and language
+  the point estimates keep roughly 70–80% of their size while the standard errors double; for
+  linguistic proximity the estimate falls to zero. The main result is therefore not robust to
+  player fixed effects: it cannot be distinguished from persistent differences between the
+  players who form same-culture partnerships, although the within-player estimates are
+  imprecise and also cannot rule out effects of the Table 3 size for nationality and language.
+</p>
+
 <h2>5. Heterogeneity Analysis</h2>
 <p>
   Four sets of interactions are estimated on the main match-win sample (N = 3,728 team-obs),

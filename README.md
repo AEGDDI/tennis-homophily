@@ -48,7 +48,9 @@ python -m nbconvert --to notebook --execute --inplace homophily.ipynb
 python code/to_pdf.py
 ```
 
-Stata: run `code/stata/homophily.do` (it `cd`s to the project root; adjust the path on line 23).
+Stata: run `code/stata/homophily.do`. It finds the project root from the Windows user name
+(`C:/Users/<user>/Documents/GitHub/tennis-homophily`) and stops with a clear message if the
+folder is elsewhere.
 
 **Warning:** do not re-run `code/cleaning/final_ds.ipynb` end to end (including via
 `run_pipeline.py`). The committed `data/atp/men_matches_with_ranks_cleaned.xlsx` contains manual

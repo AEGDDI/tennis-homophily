@@ -1,0 +1,808 @@
+\documentclass{beamer}
+\usepackage{xcolor}
+\usepackage{pgf, tikz}
+\usetikzlibrary{patterns}
+\usetikzlibrary{positioning}
+\usepackage{graphicx} 
+\usepackage{xcolor}
+\usepackage{tabularx}
+\graphicspath{ {./images/} }
+\usepackage{amsmath}
+\usepackage{amsthm}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{ytick style={draw=none}}
+\pgfplotsset{compat=1.17}
+\usecolortheme{orchid}
+\usepackage{dsfont}
+\usepackage[normalem]{ulem}
+%\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{threeparttable}
+\usepackage{booktabs}
+%\newenvironment{hypothesis}{\begin{block}
+%\newtheorem{hypothesis}{Hypothesis}{Hypothesis}}{\end{block}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=red,      
+    urlcolor=blue,
+    citecolor=black,
+    %pdftitle={},
+    pdfpagemode=FullScreen,
+    }
+
+\urlstyle{same}
+\usepackage{xcolor}
+
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+\newtheorem{proposition}{Proposition}
+%\newtheorem{lemma}{Lemma}
+\newtheorem{claim}{Claim}
+
+\beamertemplatenavigationsymbolsempty
+%\setbeamertemplate{footline}{%
+%\hfill
+%\insertframenumber{}/\inserttotalframenumber}
+\subtitle{Cultural Similarity and Performance of self-organised  Teams: Evidence from Professional Doubles Tennis}
+\title{}
+
+\author{Alessandro Di Mattia and Lingqing Jiang}
+%\institute{University of Essex}
+\date{BED Workshop, 30 Nov 2026}
+
+\begin{document}
+\begin{frame}{}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Motivation and research question}
+   \textbf{Observation:} Individuals increasingly form collaborations through their own choices, rather than being assigned to teams. Cultural similarity may be one dimension shaping these choices. 
+   \bigskip
+   
+   %$\Rightarrow$ trade-off between collaboration costs and skill complementarity
+   \bigskip
+   
+   \textbf{Research question:} When individuals have discretion over whom they collaborate with, is cultural similarity associated with better team performance?
+\end{frame}
+
+\begin{frame}{Literature}
+ Our paper relates and builds on the following two papers:
+ \medskip
+ \begin{itemize}
+ % \item relates to three strands of literature 
+% \item  [-] Cultural diversity and organisational performance
+%\item [-] Endogenous team formation 
+%\item [-] Cultural homophily, language, and coordination
+%\pause
+%\bigskip
+
+\item  Békés and Ottaviano (MS, 2025) \textbf{\lq\lq Cultural homophily and collaboration in superstar teams"}:  top European football players pass significantly more to culturally similar teammates, but whether this directly leads to better  performance is not directly tested.
+ \medskip
+ 
+\item  Freeman and Huang (JLE, 2015) \textbf{\lq\lq Collaborating with People Like Me: Ethnic Coauthorship within the United States"}: researchers tend to collaborate with people of similar ethnicity, but  greater homophily is associated with lower scientific impact.
+
+
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Empirical setting: professional doubles tennis}
+\vspace{-5pt}
+     \begin{figure}
+        \centering
+        \includegraphics[width=0.75\textwidth]{plot/slide4.png}
+    \end{figure}
+   \vspace{-10pt} 
+ \begin{itemize}
+   
+ \item [-] highly international and competitive workplace
+   \item [-] self-organised partnerships (along multiple dimensions)
+    \item [-] objective and observable outcome (failure or success)
+    \item [-]  weekly updated individual ranking for doubles
+    \item [-]  individual contributions are visible
+     \item [-] strong economic incentives
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Data}
+    \begin{itemize}
+   
+ \item  [-] men's doubles tennis at four Grand Slams 2018-2025
+
+  \item  [-] observation: match  at team level
+ \end{itemize}
+
+ \begin{table}[h!]
+\centering
+%\caption{Observation Breakdown and Descriptive Statistics}
+\label{tab:t1}
+\resizebox{=0.9\textwidth}{!}{
+\begin{threeparttable}
+%\textbf{Panel A: Matches by Tournament and Year (regression sample)}\\[2pt]
+
+\begin{tabular}{lccccccccc}
+\toprule
+Tournament & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & \textbf{Total} \\
+\midrule
+Australian Open & 60 & 62 & 63 & 62 & 59 & 63 & 60 & 61 & \textbf{490} \\
+Roland Garros    & 63 & 60 & 62 & 62 & 62 & 61 & 58 & 63 & \textbf{491} \\
+Wimbledon        & 61 & 61 & 0  & 60 & 59 & 61 & 61 & 62 & \textbf{425} \\
+US Open          & 63 & 60 & 31 & 59 & 62 & 61 & 63 & 59 & \textbf{458} \\
+\midrule
+\textbf{Total} & \textbf{247} & \textbf{243} & \textbf{156} & \textbf{243} & \textbf{242} & \textbf{246} & \textbf{242} & \textbf{245} & \textbf{1,864} \\
+\bottomrule
+\end{tabular}
+
+
+\begin{tablenotes}
+\small
+\item  In 2020, due to Covid, Wimbledon  did not take place and US Open 2020 halved the draw of men's doubles. %From the initial dataset of 1,921 Grand Slam doubles matches, we exclude retirements and walkovers because these outcomes do not reflect normal competitive performance. We further remove matches with incomplete doubles ranking information that cannot be reliably recovered, resulting in a final sample of 1,864 matches.
+\end{tablenotes}
+
+\end{threeparttable}
+}
+\end{table}
+\end{frame}
+
+\begin{frame}{Measurement of cultural similarity}
+     three measures of cultural similarity:
+    \begin{itemize}
+    \item [1.] same nationality (country represented):  $\{0,1\}$ 
+    \item [2.] same  language: $\{0,1\}$ (CEPII’s Gravity database)
+    \item [3.] linguistic proximity: 0-1, degree of linguistic similarity (Ethnologue’s language-tree classification, same as in Békés and Ottaviano (2025))
+   \end{itemize}
+  examples: 
+  \\
+  Mandarin-German=0; English-French=0.25; English-German=0.5; German-Dutch=0.75
+\begin{table}[htbp]
+\centering
+%\caption{Shares of the Three Cultural Similarity Measures}
+\label{tab:t2}
+\resizebox{=0.85\textwidth}{!}{
+\begin{tabular}{lcc}
+\toprule
+Cultural Similarity & Share/ Mean & No. d.Partnerships \\
+\midrule
+same nationality  & 42.2\% & 821 \\
+same language  & 56.1\% & 1,091 \\
+linguistic proximity  & 0.651 & 1,945 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\end{frame}
+
+
+\begin{frame}{Why cultural similarity matters for team performance?}
+
+
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{coordination benefits}
+\begin{itemize}
+    \item lower communication and interpretation costs
+    \item faster anticipation of teammates' actions
+    \item more compatible expectations and tactical understanding
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{shared mental models}
+
+\small
+Cultural and linguistic common ground may help teammates develop
+shared understandings of roles, situations, and appropriate actions.
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{potential diversity costs}
+\begin{itemize}
+    \item less variety in perspectives and information
+
+
+    \item shared blind spots
+    \vspace{0.45cm}
+    \item group thinking
+\end{itemize}
+
+\vspace{1.6cm}
+\textbf{potential trade-off}
+
+\small
+Common ground may facilitate coordination, but cultural similarity
+may also limit the diversity of information and perspectives.
+\end{column}
+\end{columns}
+
+
+
+%\begin{center}
+%\begin{alertblock}{Why doubles tennis?} Highly interdependent actions, rapid decisions, and limited opportunities for explicit communication make coordination especially important.
+%\end{alertblock}
+%\end{center}
+
+
+\end{frame}
+
+\begin{frame}{Hypotheses}
+
+%Cultural similarity → common ground and lower coordination costs → more effective team execution → higher probability of winning.
+
+In the context of doubles tennis:
+\medskip
+    \begin{itemize}
+
+   \item [H1]  Greater cultural similarity within teams is positively associated with the probability of winning a match.
+
+
+ \item [H2]
+The positive association between cultural similarity and team performance is weaker when the opportunity for teammates to coordinate is limited, such as in short, closely contested episodes.
+
+
+
+\item [-] We also investigate professional experience as a potential moderating factor.
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Empirical strategy}
+  We test both hypotheses by estimating  a Logit model
+\begin{equation*}\label{matchoutcome}
+  \operatorname{Pr}(W_{ijt} = 1) = f(\beta C_{ijt} + \gamma X_{ijt} + \delta_{ty} + \lambda_r)  
+\end{equation*}
+
+  \begin{itemize}
+
+   \item [-] $W_{ijt}=1$ if team $i$ wins match $j$ in tournament-year $t$;
+   \item [-] $C_{ijt}$: one of the three measures of  cultural similarity
+   \item [-] $X_{ijt}$: own team and opponent team doubles ranking; an indicator for a top-100 single player; professional experience and its squared term
+   \item [-] $\delta_{ty}$ and $\lambda_r$:  tournament-year FE and round FE 
+   \item standard errors are clustered at the match level to account for interdependent team-match observations.
+   \item alternative sample: randomly select one team per match, half of the sample size, similar coefficients, slightly lower significance.
+  \end{itemize} 
+\end{frame}
+
+\begin{frame}{Main results: cultural similarity and match performance}
+
+  \begin{itemize}
+  \item Cultural similarity is positively associated with match performance across all three measures.
+    \end{itemize}
+    \pause
+\vspace{-10pt}
+   \begin{table}[htbp]
+
+\centering
+\caption{Match Win — Average Marginal Effects (AME) from Logit \label{tab:t3}}
+\resizebox{=0.82\textwidth}{!}{
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+ & (1) & (2)  & (3) \\
+  &  Same Nationality &  Same Language & Ling. Proximity \\
+\midrule
+Cultural similarity &  {0.0361**} &  {0.0420***} &   {0.0501**} \\
+ & (0.0164) &  (0.0157) & (0.0202) \\
+Own avg. doubles ranking & $-$0.0007*** & $-$0.0007*** & $-$0.0007*** \\
+ & (0.0001) & (0.0001) & (0.0001) \\
+Opponent avg. doubles ranking & 0.0007*** & 0.0007*** & 0.0007*** \\
+ & (0.0001) & (0.0001) & (0.0001) \\
+Top-100 singles player (0,1)& $-$0.0042 &  $-$0.0032 &  $-$0.0031 \\
+ & (0.0315) &  (0.0315) & (0.0314) \\
+Team avg. professional years  & 0.0044*** &  0.0042** &  0.0043*** \\
+ & (0.0017) & (0.0017) &  (0.0017) \\
+Team avg. professional years$^2$  & $-$0.0008*** & $-$0.0008*** & $-$0.0008*** \\
+ & (0.0002) & (0.0002) & (0.0002) \\
+\midrule
+Tournament $\times$ year FE & Yes & Yes & Yes \\
+Match round FE & Yes & Yes & Yes \\
+Pseudo-$R^2$ & 0.096 & 0.097 &   0.096 \\
+$N$ & 3,728 & 3,728 & 3,728 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Standard errors in parentheses, clustered by match.
+\end{tablenotes}
+\end{threeparttable}
+}
+\end{table}
+\end{frame}
+
+\begin{frame}{Main results: cultural similarity and match performance}
+ the 4 percentage points difference (of individual points)  in tennis
+ \vspace{15pt}
+ 
+ \begin{figure}
+        \centering
+        \includegraphics[width=0.7\textwidth]{plot/slide11.png}
+    \end{figure}
+ 
+\end{frame}
+
+\begin{frame}{Main results: cultural similarity and match performance}
+translating a 4-pp match edge to a median doubles team's 10-year career 
+\bigskip
+
+\centering
+\footnotesize
+\begin{tabular}{p{2.5cm} c c c}
+\toprule
+10-Year Career & 
+{Baseline} & 
+{\textcolor{blue}{+4 pp} Boosted} &
+{Net  Gain} \\
+Total& (50\% WinRate) & (54\% WinRate) & \\
+\midrule
+{Grand Slam} & 39 wins & 45 wins & {+6  Match Wins} \\
+{Match Wins} & & & \\[3pt]
+
+{Prize Money} & \$2,661,850 & \$3,169,250 & {+\$507,400 } \\
+{per Team} & & & \\[3pt]
+
+{Prize Money}&\$1,330,925 & \$1,584,625& +\$253,700 \\
+ {per Player} & & & \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+
+\begin{frame}{Robustness across competitive environments}
+ \begin{itemize}
+  \item Cultural-similarity association barely differs systematically across  tournament environments.
+    \end{itemize}
+    \pause
+    \vspace{-5pt}
+   \begin{table}[htbp]
+\color{black}
+\centering
+\caption{Main results across playing surfaces \label{tab:t5}}
+\resizebox{\textwidth}{!}{
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{(1) Same Nationality} & \multicolumn{2}{c}{(2) Same Language} & \multicolumn{2}{c}{(3) Ling. Proximity} \\
+ & (a) grass & (b) clay & (a) grass & (b) clay & (a) grass & (b) clay \\
+\midrule
+Cultural similarity  & 0.0395** & 0.0351* &  {0.0392**} &  {0.0442**} &  {0.0541**} &  {0.0486**} \\
+ & (0.0183) & (0.0189) &  {(0.0176)} &  {(0.0182)} &  {(0.0224)} &  {(0.0234)} \\
+Surface & 0.0097 & $-$0.0017 &  {$-$0.0043} &  {0.0052} &  {0.0158} &  {$-$0.0028} \\
+ & (0.0149) & (0.0142) &  {(0.0208)} &  {(0.0189)} &  {(0.0308)} &  {(0.0285)} \\
+CS $\times$ Surface & $-$0.0169 & 0.0023 &  {0.0112} &  {$-$0.0094} &  {$-$0.0203} &  {0.0034} \\
+ & (0.0376) & (0.0347) & (0.0364) & (0.0340) &  {(0.0474)} & {(0.0438)} \\
+\midrule
+Controls  & Yes & Yes & Yes & Yes & Yes & Yes \\
+Round FE & Yes & Yes & Yes & Yes & Yes & Yes \\
+Tournament $\times$ year FE & No & No & No & No & No & No \\
+Pseudo-$R^2$ & 0.096 & 0.096 & 0.097 & 0.097 &  0.096 &  0.096 \\
+$N$ & \multicolumn{2}{c}{3,728} & \multicolumn{2}{c}{3,728} & \multicolumn{2}{c}{3,728} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Standard errors in parentheses, clustered by match. We pool the US Open and Australian Open as the hard-court baseline and compare them with the French Open on clay and Wimbledon on grass. Spec (a): grass vs.\ rest (hard court+clay pooled). Spec (b): clay vs.\ rest (hard court+grass pooled). 
+\end{tablenotes}
+\end{threeparttable}
+}
+\end{table}
+\end{frame}
+
+\begin{frame}{Identification: player fixed effects \textcolor{blue}{[new]}}
+\color{blue}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item [-] Concern: same-culture pairs may differ in persistent, unobserved ways (talent beyond ranking, style, familiarity with compatriots).
+\item [-] Player fixed effects: compare the \textbf{same player} with culturally similar vs.\ dissimilar partners across tournaments.
+\item [-] Linear probability model, 541 player dummies, same controls and FE; 241--310 players switch between similar and dissimilar partners.
+\end{itemize}
+\vspace{-4pt}
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.9}
+\begin{threeparttable}
+\begin{tabular}{lcc}
+\toprule
+ & (1) LPM & (2) LPM + player FE \\
+\midrule
+Same nationality & 0.0330** & 0.0232 \\
+ & (0.0164) & (0.0321) \\
+Same language & 0.0423*** & 0.0346 \\
+ & (0.0159) & (0.0297) \\
+Ling.\ proximity & 0.0494** & $-$0.0016 \\
+ & (0.0204) & (0.0411) \\
+\midrule
+$N$ & 3,728 & 3,728 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\scriptsize
+\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Standard errors in parentheses, clustered by match. Each cell is a separate regression.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\vspace{-10pt}
+\footnotesize
+$\Rightarrow$ Not significant with player FE: nationality and language keep 70--80\% of their size but standard errors double; linguistic proximity drops to zero.
+\end{frame}
+
+\begin{frame}{Boundary condition: tiebreaks}
+  \begin{itemize}
+  \item
+The performance association  is not detectable in tiebreak outcomes, consistent with the time-for-coordination argument \textcolor{blue}{--- but the tiebreak estimates are not significantly different from the match estimates (Appendix).}
+ \end{itemize}
+ \vspace{-10pt}
+   \begin{table}[htbp]
+\color{black}
+\centering
+\caption{Tiebreak Win — Average Marginal Effects (AME) from Logit \label{tab:t4}}
+\resizebox{=0.72\textwidth}{!}{
+\begin{threeparttable}
+
+\begin{tabular}{lccc}
+\toprule
+ & (1)   & (2)   & (3)  \\
+  &   Same Nationality &   Same Language &   Ling. Proximity \\
+\midrule
+Cultural similarity & 0.0308 &  {0.0087} &  {0.0388} \\
+ & (0.0224) & (0.0218) &  {(0.0277)} \\
+Own avg. doubles ranking & $-$0.0003*** & $-$0.0003*** & $-$0.0003*** \\
+ & (0.0001) & (0.0001) & (0.0001) \\
+Opponent avg. doubles ranking & 0.0003*** & 0.0003*** & 0.0003*** \\
+ & (0.0001) & (0.0001) & (0.0001) \\
+Top-100 singles player (0,1) & $-$0.0675 & $-$0.0646 &  {$-$0.0672} \\
+ & (0.0428) & (0.0427) &  {(0.0428)} \\
+Team avg. professional years & 0.0027 & 0.0023 &  {0.0026} \\
+ & (0.0022) & (0.0021) &  {(0.0022)} \\
+Team avg. professional years$^2$ & 0.0000 & 0.0001 &  {0.0000} \\
+ & (0.0003) & (0.0003) &  {(0.0003)} \\
+\midrule
+Tournament $\times$ year FE & Yes & Yes & Yes \\
+Round FE & Yes & Yes & Yes \\
+Pseudo-$R^2$ & 0.013 & 0.013 & 0.013 \\
+$N$ & 2,354 & 2,354 & 2,354 \\
+\bottomrule
+\end{tabular}
+
+\begin{tablenotes}
+\small
+\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Standard errors in parentheses, clustered by match. %Unit of observation is team-tiebreak (2 team obs. per tiebreak); standard 7-point tiebreaks only. Same controls and FE as Table \ref{tab:t3}.
+\end{tablenotes}
+
+\end{threeparttable}
+}
+\end{table}
+\end{frame}
+
+\begin{frame}{Professional experience}
+   Average professional experience
+
+\begin{itemize}
+\item Hypothesis: More experienced professionals may be better able to translate shared cultural or linguistic understanding into effective coordination.
+
+\item Finding: The associations with shared language  become stronger with greater average professional experience.
+\end{itemize}
+
+\bigskip
+
+
+Experience gap within the team
+
+\begin{itemize}
+\item Hypothesis: Cultural similarity may be more valuable when the need for knowledge transfer between experienced and less experienced teammates is greater.
+
+\item Finding: No evidence that the association becomes stronger in any measure as the experience gap widens.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Endogenous team formation and cultural sorting}
+   The purpose of this section is not to eliminate selection concerns but to document
+how cultural sorting operates in the doubles environment, and \\
+
+\bigskip
+whether it is particularly
+pronounced among stronger players which could directly lead to the observed positive
+association between cultural similarity and performance. 
+\end{frame} 
+
+
+
+\begin{frame}{Cultural Sorting in Partnership Formation}
+
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+Measure & Benchmark & All players & Both top-100 & Both top-50 \\
+& & ($N=1,945$) & ($N=1,083$) & ($N=606$) \\
+\midrule
+
+\multicolumn{2}{l}{\textbf{Same nationality}} & & & \\
+& actual & \textcolor{blue}{42.2\%} &
+             \textcolor{blue}{31.9\%} &
+             \textcolor{blue}{35.0\%} \\
+& random matching & 5.1\% & 3.9\% & 3.9\% \\[4pt]
+
+\multicolumn{2}{l}{\textbf{Same language}} & & & \\
+& actual & \textcolor{blue}{56.1\%} &
+             \textcolor{blue}{48.2\%} &
+             \textcolor{blue}{54.5\%} \\
+& random matching & 16.2\% & 15.3\% & 15.1\% \\[4pt]
+
+\multicolumn{2}{l}{\textbf{Linguistic proximity}} & & & \\
+& actual & \textcolor{blue}{0.651} &
+             \textcolor{blue}{0.593} &
+             \textcolor{blue}{0.621} \\
+& random matching & 0.361 & 0.357 & 0.370 \\
+
+\bottomrule
+\end{tabular*}
+
+\vspace{0.25cm}
+
+\begin{minipage}{0.95\textwidth}
+\scriptsize
+\textit{Notes:} Random-matching benchmarks are calculated within
+tournament-year. Linguistic proximity is reported as a mean.
+\end{minipage}
+
+\end{frame}
+
+
+\begin{frame}{Cultural Sorting in Partnership Formation}
+ We regress each cultural-similarity measure on the focal player's own doubles ranking,  accounting for the cultural composition (availability) in the tournament field: 
+ 
+ \begin{small}
+\begin{equation*}
+\begin{aligned}
+\text{FieldNatComposition}_{it}
+&= \frac{1}{N_t-1}
+\sum_{\substack{j\in F_t\\j\neq i}}
+\mathbf{1}\{\text{Nationality}_j=\text{Nationality}_i\}, \\[6pt]
+\text{FieldLangComposition}_{it}
+&= \frac{1}{N_t-1}
+\sum_{\substack{j\in F_t\\j\neq i}}
+\mathbf{1}\{\text{Language}_j=\text{Language}_i\}, \\[6pt]
+\text{FieldLingProxComposition}_{it}
+&= \frac{1}{N_t-1}
+\sum_{\substack{j\in F_t\\j\neq i}}
+\text{LingProx}_{ij}.
+\end{aligned}
+\end{equation*}
+\end{small}
+\end{frame}
+
+\begin{frame}{Cultural Sorting in Partnership Formation}
+\begin{small}
+A player ranked 110 is  1.04 PPs more likely to form a same-nationality partnership than a player ranked 10.
+\end{small}
+\medskip
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.75}
+
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+& (1) & (2) & (3) \\
+& Own ability & Cultural composition & Both \\
+\midrule
+
+\multicolumn{4}{l}{\textbf{Same nationality (AME)}} \\
+own doubles ranking
+&  {0.000266***} & &
+   {0.000104*} \\
+&  {(0.000060)} & &
+   {(0.000059)} \\
+field nationality composition
+& &  {3.826***} &
+   {3.734***} \\
+& &  {(0.272174)} &
+   {(0.290074)} \\[2pt]
+
+\midrule
+\multicolumn{4}{l}{\textbf{Same language (AME)}} \\
+own doubles ranking
+&  {0.000189***} & &
+   {0.000152**} \\
+&  {(0.000065)} & &
+  {(0.000059)} \\
+field language composition
+& &  {1.270***} &
+  {1.257***} \\
+& &  {(0.094932)} &
+   {(0.096450)} \\[2pt]
+
+\midrule
+\multicolumn{4}{l}{\textbf{Linguistic proximity (OLS)}} \\
+own doubles ranking
+&  {0.000114**} & &
+   {0.000101***} \\
+&  {(0.000046)} & &
+   {(0.000039)} \\
+field linguistic proximity
+& &  {1.370***} &
+ {1.366***} \\
+& &  {(0.082830)} &
+   {(0.083325)} \\
+
+\midrule
+Observations & 3,887 & 3,887 & 3,887 \\
+Tournament $\times$ year FE & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{minipage}{0.96\textwidth}
+\scriptsize
+\textit{Notes:} Standard errors in parentheses, clustered by partnership. 
+%Field composition measures the share of other tournament-year entrants sharing the focal player's nationality or language, or their average pairwise linguistic proximity. Three observations are excluded because the focal player's nationality appears only once in the sample.
+*** $p<0.01$, ** $p<0.05$, * $p<0.10$.
+\end{minipage}
+\end{threeparttable}
+\end{frame}
+
+
+\begin{frame}{Conclusion}
+
+\begin{itemize}
+\item  [-]  Cultural similarity is positively associated with professional doubles performance across three  measures.
+
+\medskip
+
+\item [-] The association is not detectable in short, closely contested tiebreaks and amplifies with professional experience (in language measure only).
+
+\medskip
+
+\item [-] Cultural sorting is substantial, however, we find no evidence that it is driven by stronger players choosing culturally similar partners.
+
+\medskip
+
+\item [-] \textcolor{blue}{With player fixed effects the association is no longer significant: we cannot yet separate cultural similarity from persistent differences between players.}
+\end{itemize}
+\medskip
+%\Rightarrow$ Cultural similarity may create coordination benefits, but whether those benefits translate into better performance depends on the task (scientific collaboration vs doubles tennis).
+\end{frame} 
+\begin{frame}{Cultural Similarity and Team Performance: What Do We Add?}
+\small
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.31\textwidth}
+Freeman \& Huang (2015)
+%\textbf{Scientific collaboration}
+
+\begin{itemize}
+    \item [-]Cultural homophily shapes research collaboration
+    \item [-] Homophily associated with lower-impact publications
+    %\item Diversity in inputs associated with stronger scientific contributions
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.31\textwidth}
+Békés \& Ottaviano (2025)
+%\textbf{Professional football}
+
+\begin{itemize}
+    \item [-]Culture shapes interaction patterns within established elite football teams 
+    \item [-] passing  rather than match outcome
+    %\item 
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.31\textwidth}
+Our paper
+%\textbf{Professional doubles tennis}
+
+\begin{itemize}
+    \item [-] highly interdependent team task, match outcome
+    \item \textbf{boundary condition:} \textcolor{blue}{not detectable} in tiebreaks
+    \item \textbf{professional experience}
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{3mm}
+$\Rightarrow$ Cultural similarity is not universally beneficial: its performance relevance depends on the coordination demands and conditions of the task.
+
+%Our contribution
+%We examine whether cultural similarity is associated with better performance in self-formed, highly interdependent teams, and whether this relationship varies with the competitive environment and the dimensions of cultural similarity.
+
+
+
+
+\end{frame}
+\begin{frame}{Appendix}
+   To further distinguish language from nationality we construct three mutually exclusive categories that partition the sample:
+\[
+C_{ij}=\begin{cases}
+0 & \text{different nationality, different language} \quad (N=1{,}619)\\
+1 & \text{different nationality, same language} \quad (N=575)\\
+2 & \text{same nationality, same language} \quad (N=1{,}534)
+\end{cases}
+\]
+ We estimate
+\[
+Y_{ijt}=\delta_1\mathbf{1}(C_{ij}=1)+\delta_2\mathbf{1}(C_{ij}=2)+X_{ijt}'\gamma+FE_t+\varepsilon_{ijt},
+\]
+\end{frame} 
+
+\begin{frame}{Appendix}
+We find no evidence of an additional advantage of same nationality beyond shared language. %The estimated difference is only +0.96 percentage points, and it is not statistically significant (\(p=0.687\)).
+\footnotesize
+\renewcommand{\arraystretch}{0.9}
+\vspace{-8pt}
+\begin{table}[htbp]
+
+\centering
+\caption{Match Win by nationality--language  \label{tab:c1}}
+\begin{threeparttable}
+\begin{tabular}{lc}
+\toprule
+ & Match win \\
+\midrule
+$\delta_1$: different nationality \& same language & 0.0353 \\
+ & (0.0227) \\
+$\delta_2$: same nationality \& same language & 0.0449$^{***}$ \\
+ & (0.0173) \\
+%Own avg. doubles ranking & $-$0.0007$^{***}$ \\ & (0.0001) \\
+%Opponent avg. doubles ranking & 0.0007$^{***}$ \\  & (0.0001) \\
+%Top-100 singles player (0,1) & $-$0.0036 \\ & (0.0315) \\
+%Team avg. professional years & 0.0043$^{***}$ \\  & (0.0017) \\
+%Team avg. professional years$^2$ & $-$0.0008$^{***}$ \\  & (0.0002) \\
+\midrule
+$\delta_2-\delta_1$ & 0.0096 \\
+ & (0.0237) \\
+\midrule
+Same controls&Yes\\
+Tournament $\times$ year FE & Yes \\
+Round FE & Yes \\
+Pseudo-$R^2$ & 0.097 \\
+$N$ & 3,728 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\scriptsize
+\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Average marginal effects; standard errors in parentheses, clustered by match. Reference: diff  nationality \& diff language. %$p$-values: $\delta_1$ 0.119, $\delta_2$ 0.010, $\delta_2-\delta_1$ 0.687.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{frame}
+
+\begin{frame}{Appendix: is the tiebreak effect different from the match effect? \textcolor{blue}{[new]}}
+\color{blue}
+\footnotesize
+Test of the difference between the match AME (Table 3) and the tiebreak AME (Table 4):
+\begin{itemize}
+\item [-] cluster bootstrap over matches (300 draws), re-estimating both logits each time
+\item [-] cross-check: stacked LPM with a culture $\times$ tiebreak interaction
+\end{itemize}
+\medskip
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Match & Tiebreak & Difference & $p$ \\
+\midrule
+Same nationality & 0.0361 & 0.0308 & 0.0053 (0.0212) & 0.80 \\
+Same language & 0.0420 & 0.0087 & 0.0333 (0.0201) & 0.10 \\
+Ling.\ proximity & 0.0501 & 0.0388 & 0.0113 (0.0262) & 0.67 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\raggedright
+Bootstrap standard errors in parentheses. The stacked LPM gives the same conclusion ($p$ = 0.90, 0.09, 0.67).
+\end{frame}
+\end{document}
