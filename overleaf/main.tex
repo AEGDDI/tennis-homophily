@@ -317,33 +317,37 @@ Throughout the analysis we include tournament-by-year fixed effects $\delta_{ty}
 \caption{Match Win — Average Marginal Effects (AME) from Logit \label{tab:t3}}
 \resizebox{\textwidth}{!}{
 \begin{threeparttable}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccccc}
 \toprule
- & (1) & (2)  & (3) \\
-  &  Same Nationality &  Same Language & Ling. Proximity \\
+ & \multicolumn{3}{c}{Baseline} & \multicolumn{3}{c}{\textcolor{blue}{Controlling for opponent's similarity}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & (1) & (2)  & (3) & \textcolor{blue}{(4)} & \textcolor{blue}{(5)} & \textcolor{blue}{(6)} \\
+  &  Same Nationality &  Same Language & Ling. Proximity & \textcolor{blue}{Same Nationality} & \textcolor{blue}{Same Language} & \textcolor{blue}{Ling. Proximity} \\
 \midrule
-Cultural similarity & 0.0361** & \textcolor{blue}{0.0420***} & \textcolor{blue}{0.0501**} \\
- & (0.0164) & \textcolor{blue}{(0.0157)} & \textcolor{blue}{(0.0202)} \\
-Own avg. doubles ranking & $-$0.0007*** & $-$0.0007*** & $-$0.0007*** \\
- & (0.0001) & (0.0001) & (0.0001) \\
-Opponent avg. doubles ranking & 0.0007*** & 0.0007*** & 0.0007*** \\
- & (0.0001) & (0.0001) & (0.0001) \\
-Top-100 singles player (0,1)& $-$0.0042 & \textcolor{blue}{$-$0.0032} & \textcolor{blue}{$-$0.0031} \\
- & (0.0315) & \textcolor{blue}{(0.0315)} & \textcolor{blue}{(0.0314)} \\
-Team avg. professional years  & 0.0044*** & \textcolor{blue}{0.0042**} & \textcolor{blue}{0.0043***} \\
- & (0.0017) & (0.0017) & \textcolor{blue}{(0.0017)} \\
-Team avg. professional years$^2$  & $-$0.0008*** & $-$0.0008*** & $-$0.0008*** \\
- & (0.0002) & (0.0002) & (0.0002) \\
+Cultural similarity & 0.0361** & \textcolor{blue}{0.0420***} & \textcolor{blue}{0.0501**} & \textcolor{blue}{0.0357**} & \textcolor{blue}{0.0413***} & \textcolor{blue}{0.0487**} \\
+ & (0.0164) & \textcolor{blue}{(0.0157)} & \textcolor{blue}{(0.0202)} & \textcolor{blue}{(0.0161)} & \textcolor{blue}{(0.0153)} & \textcolor{blue}{(0.0194)} \\
+\textcolor{blue}{Opponent's cultural similarity} & & & & \textcolor{blue}{$-$0.0219} & \textcolor{blue}{$-$0.0336**} & \textcolor{blue}{$-$0.0356*} \\
+ & & & & \textcolor{blue}{(0.0159)} & \textcolor{blue}{(0.0153)} & \textcolor{blue}{(0.0194)} \\
+Own avg. doubles ranking & $-$0.0007*** & $-$0.0007*** & $-$0.0007*** & \textcolor{blue}{$-$0.0007***} & \textcolor{blue}{$-$0.0007***} & \textcolor{blue}{$-$0.0007***} \\
+ & (0.0001) & (0.0001) & (0.0001) & \textcolor{blue}{(0.0001)} & \textcolor{blue}{(0.0001)} & \textcolor{blue}{(0.0001)} \\
+Opponent avg. doubles ranking & 0.0007*** & 0.0007*** & 0.0007*** & \textcolor{blue}{0.0008***} & \textcolor{blue}{0.0008***} & \textcolor{blue}{0.0008***} \\
+ & (0.0001) & (0.0001) & (0.0001) & \textcolor{blue}{(0.0001)} & \textcolor{blue}{(0.0001)} & \textcolor{blue}{(0.0001)} \\
+Top-100 singles player (0,1)& $-$0.0042 & \textcolor{blue}{$-$0.0032} & \textcolor{blue}{$-$0.0031} & \textcolor{blue}{$-$0.0047} & \textcolor{blue}{$-$0.0028} & \textcolor{blue}{$-$0.0024} \\
+ & (0.0315) & \textcolor{blue}{(0.0315)} & \textcolor{blue}{(0.0314)} & \textcolor{blue}{(0.0316)} & \textcolor{blue}{(0.0315)} & \textcolor{blue}{(0.0315)} \\
+Team avg. professional years  & 0.0044*** & \textcolor{blue}{0.0042**} & \textcolor{blue}{0.0043***} & \textcolor{blue}{0.0045***} & \textcolor{blue}{0.0042**} & \textcolor{blue}{0.0043***} \\
+ & (0.0017) & (0.0017) & \textcolor{blue}{(0.0017)} & \textcolor{blue}{(0.0017)} & \textcolor{blue}{(0.0017)} & \textcolor{blue}{(0.0017)} \\
+Team avg. professional years$^2$  & $-$0.0008*** & $-$0.0008*** & $-$0.0008*** & \textcolor{blue}{$-$0.0008***} & \textcolor{blue}{$-$0.0008***} & \textcolor{blue}{$-$0.0008***} \\
+ & (0.0002) & (0.0002) & (0.0002) & \textcolor{blue}{(0.0002)} & \textcolor{blue}{(0.0002)} & \textcolor{blue}{(0.0002)} \\
 \midrule
-Tournament $\times$ year FE & Yes & Yes & Yes \\
-Match round FE & Yes & Yes & Yes \\
-Pseudo-$R^2$ & 0.096 & 0.097 & \textcolor{blue}{0.096} \\
-$N$ & 3,728 & 3,728 & 3,728 \\
+Tournament $\times$ year FE & Yes & Yes & Yes & \textcolor{blue}{Yes} & \textcolor{blue}{Yes} & \textcolor{blue}{Yes} \\
+Match round FE & Yes & Yes & Yes & \textcolor{blue}{Yes} & \textcolor{blue}{Yes} & \textcolor{blue}{Yes} \\
+Pseudo-$R^2$ & 0.096 & 0.097 & \textcolor{blue}{0.096} & \textcolor{blue}{0.096} & \textcolor{blue}{0.097} & \textcolor{blue}{0.097} \\
+$N$ & 3,728 & 3,728 & 3,728 & \textcolor{blue}{3,728} & \textcolor{blue}{3,728} & \textcolor{blue}{3,728} \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}
 \small
-\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Standard errors in parentheses, clustered by match. In Column (1), cultural similarity is equal to 1 if teammates have the same nationality, and zero otherwise. In Column (2), cultural similarity is equal to 1 if teammates speak the same official language, and zero otherwise. In Column (3), cultural similarity between teammates is measured by linguistic proximity on a 0--1 continuous scale. Unit of observation is team-match (2 team obs. per match); Professional years  is demeaned at the sample mean (11.93 years)
+\item *** p$<$0.01, ** p$<$0.05, * p$<$0.10. Standard errors in parentheses, clustered by match. In Columns (1) and (4), cultural similarity is equal to 1 if teammates have the same nationality, and zero otherwise. In Columns (2) and (5), cultural similarity is equal to 1 if teammates speak the same official language, and zero otherwise. In Columns (3) and (6), cultural similarity between teammates is measured by linguistic proximity on a 0--1 continuous scale. \textcolor{blue}{Columns (4)--(6) add the opponent team's value of the same cultural-similarity measure.} Unit of observation is team-match (2 team obs. per match); Professional years  is demeaned at the sample mean (11.93 years)
 % ; the squared term is built from the demeaned variable. %so the linear term is the marginal effect of tenure at the sample mean.
 \end{tablenotes}
 \end{threeparttable}
@@ -355,6 +359,8 @@ $N$ & 3,728 & 3,728 & 3,728 \\
 
 Table~\ref{tab:t3} reports average marginal effects (AMEs) estimated in logit models. %which can be interpreted as percentage-point changes in the probability of winning associated with each explanatory variable. 
 Across all three specifications, culturally similar teams are significantly more likely to win Grand Slam matches. The estimated effects range from 3.6 to 5.0 percentage points and are largest for linguistic proximity. Team quality are the dominant predictor of success: stronger own doubles rankings significantly increase the probability of winning, while stronger opponent rankings significantly decrease the probability of winning. Whether having a top 100 singles player in the team does not seem to matter for the match outcome. More experienced teams perform better with diminishing returns.
+
+\textcolor{blue}{Columns (4)--(6) of Table~\ref{tab:t3} additionally control for the cultural similarity of the opposing team, measured in the same way. The association with a team's own cultural similarity is essentially unchanged (3.6, 4.1, and 4.9 percentage points), because a team's cultural similarity is virtually uncorrelated with that of its opponent (correlations between $-$0.02 and 0.00). The opponent's cultural similarity enters negatively: facing a culturally similar team lowers the probability of winning by 2.2 to 3.6 percentage points. This is significant for shared language ($p=0.028$), marginally significant for linguistic proximity ($p=0.066$), and not significant for same nationality ($p=0.168$). The result is thus consistent with the main finding, seen from the opponent's side.}
 
 As an alternative specification, we randomly keep one of the two teams in each match as the focal team ($N$=1,864), which removes the mechanical win/loss complementarity between the two observations of a match. Repeated over 100 random draws (Appendix Table~\ref{tab:b1}), the mean AME is 0.0324 for same nationality, 0.0387 for same language, and 0.0477 for linguistic proximity, close to the corresponding estimates in Table~\ref{tab:t3} (0.0361, 0.0420, and 0.0501). Because the sample is halved, the standard errors are about $\sqrt{2}$ times larger than in Table~\ref{tab:t3}, and the association is significant at the 5\% level in 20, 39, and 32 of the 100 draws, respectively. The check therefore confirms the magnitude of the association, but it has considerably less power than the main specification, which uses both teams and clusters standard errors by match.
 

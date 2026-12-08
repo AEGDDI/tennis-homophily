@@ -46,7 +46,8 @@ New robustness check (`homophily.ipynb` "Table 3-OPP", `homophily.do`, `report.h
 Table 3 plus the opponent team's value of the same culture measure. The own association is
 unchanged (0.036 / 0.041 / 0.049); own and opponent similarity are uncorrelated (≈ 0). The
 opponent's similarity is negative: −0.022 (p = 0.17), −0.034 (p = 0.03), −0.036 (p = 0.07).
-- [ ] Decide whether to mention it in §4.1 (one sentence or a footnote) or add an appendix table.
+- [x] Added to the paper (2026-12-08) as columns (4)–(6) of Table 3, plus a paragraph in §4.1
+      (both in blue). Lingqing: check the wording.
 
 ## 3. Language vs nationality (Appendix C)
 
