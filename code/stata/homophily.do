@@ -1370,6 +1370,31 @@ foreach cvar in same_country same_language ling_prox {
 restore
 
 * ─────────────────────────────────────────────────────────────────────────────
+* TABLE 3-OPP: MATCH WIN — CONTROLLING FOR THE OPPONENT'S CULTURAL SIMILARITY
+* (added 2026-12-08, per Lingqing). Table 3 plus the opponent team's value of the same
+* culture measure, one measure per regression. Same controls, FE and clustering as Table 3.
+* ─────────────────────────────────────────────────────────────────────────────
+display ""
+display "=== TABLE 3-OPP. Match Win — Logit, controlling for the opponent's cultural similarity ==="
+display ""
+
+preserve
+foreach cvar in same_country same_language ling_prox {
+    tempvar tot
+    bysort match_id: egen double `tot' = total(`cvar')
+    generate double opp_`cvar' = `tot' - `cvar'
+    drop `tot'
+}
+
+foreach cvar in same_country same_language ling_prox {
+    display ""
+    display "--- `cvar' + opp_`cvar' ---"
+    logit win `cvar' opp_`cvar' rank_mean opp_rank_mean single_top100 exp_mean_dm exp_mean_dm_sq i.ty i.stage_code, cluster(match_id)
+    margins, dydx(`cvar' opp_`cvar' rank_mean opp_rank_mean single_top100 exp_mean_dm exp_mean_dm_sq)
+}
+restore
+
+* ─────────────────────────────────────────────────────────────────────────────
 * TABLE 5 ROBUSTNESS: tournament x year FE restored, interaction only, no separate
 * surface main effect (per reviewer request 2026-08-11). Mirror image of the main Table 5
 * spec's tradeoff: T x Y FE comes back, but the surface main effect can no longer be

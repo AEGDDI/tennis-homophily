@@ -40,6 +40,14 @@ Lines to change:
       (lines ~98, ~429, ~481)
 - [ ] Add the difference test to the paper (table or footnote) once the wording is agreed
 
+## 2b. Opponent's cultural similarity (added 2026-12-08, per Lingqing)
+
+New robustness check (`homophily.ipynb` "Table 3-OPP", `homophily.do`, `report.html` §4.1):
+Table 3 plus the opponent team's value of the same culture measure. The own association is
+unchanged (0.036 / 0.041 / 0.049); own and opponent similarity are uncorrelated (≈ 0). The
+opponent's similarity is negative: −0.022 (p = 0.17), −0.034 (p = 0.03), −0.036 (p = 0.07).
+- [ ] Decide whether to mention it in §4.1 (one sentence or a footnote) or add an appendix table.
+
 ## 3. Language vs nationality (Appendix C)
 
 Lingqing presents it at the workshop (30 Nov); move to main text depending on feedback.

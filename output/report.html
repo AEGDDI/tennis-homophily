@@ -71,7 +71,7 @@
     <tr><td>Tables 10–14</td><td>Appendix A: alternative linguistic-proximity measures</td><td>A</td></tr>
     <tr><td>Table 15</td><td>Appendix B: one randomly selected team per match</td><td>B</td></tr>
     <tr><td>Table 16</td><td>Appendix C: nationality vs. language</td><td>C</td></tr>
-    <tr><td>—</td><td>Not in the paper: tiebreak-vs-match test, player fixed effects, age, Hofstede</td><td>4.3, D</td></tr>
+    <tr><td>—</td><td>Not in the paper: opponent's similarity, tiebreak-vs-match test, player fixed effects, age, Hofstede</td><td>4.1, 4.3, D</td></tr>
   </tbody>
 </table>
 
@@ -245,6 +245,40 @@
 </table>
 <p class="note">
   <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. All three measures are positive and significant. Professional years are demeaned at the sample mean (11.93), so their linear AME is evaluated at mean tenure.
+</p>
+<h3>Table 3 robustness: controlling for the opponent's cultural similarity (not in the paper; added 2026-12-08)</h3>
+<table>
+  <thead>
+    <tr><th style="width:34%">Variable</th><th class="num">(1) Same Nationality</th><th class="num">(2) Same Language</th><th class="num">(3) Ling. Proximity</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cultural similarity (C)</td><td class="num">+0.0357<sup>**</sup></td><td class="num">+0.0413<sup>***</sup></td><td class="num">+0.0487<sup>**</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0161)</td><td class="num">(0.0153)</td><td class="num">(0.0194)</td></tr>
+    <tr><td>Opponent's cultural similarity</td><td class="num">−0.0219</td><td class="num">−0.0336<sup>**</sup></td><td class="num">−0.0356<sup>*</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0159)</td><td class="num">(0.0153)</td><td class="num">(0.0194)</td></tr>
+    <tr><td>Own avg. doubles ranking</td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td><td class="num">−0.0007<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Opponent avg. doubles ranking</td><td class="num">+0.0008<sup>***</sup></td><td class="num">+0.0008<sup>***</sup></td><td class="num">+0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0001)</td><td class="num">(0.0001)</td><td class="num">(0.0001)</td></tr>
+    <tr><td>Top-100 singles player (0,1)</td><td class="num">−0.0047</td><td class="num">−0.0028</td><td class="num">−0.0024</td></tr>
+    <tr class="se"><td></td><td class="num">(0.0316)</td><td class="num">(0.0315)</td><td class="num">(0.0315)</td></tr>
+    <tr><td>Team avg. professional years</td><td class="num">+0.0045<sup>***</sup></td><td class="num">+0.0042<sup>**</sup></td><td class="num">+0.0043<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0017)</td><td class="num">(0.0017)</td><td class="num">(0.0017)</td></tr>
+    <tr><td>Team avg. professional years²</td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td><td class="num">−0.0008<sup>***</sup></td></tr>
+    <tr class="se"><td></td><td class="num">(0.0002)</td><td class="num">(0.0002)</td><td class="num">(0.0002)</td></tr>
+    <tr class="bg"><td>Pseudo-R²</td><td class="num">0.096</td><td class="num">0.097</td><td class="num">0.097</td></tr>
+    <tr class="bg"><td><em>N</em></td><td class="num">3,728</td><td class="num">3,728</td><td class="num">3,728</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  <sup>***</sup>&nbsp;p&lt;0.01 &nbsp;<sup>**</sup>&nbsp;p&lt;0.05 &nbsp;<sup>*</sup>&nbsp;p&lt;0.10. Table 3 plus the
+  opponent team's value of the same culture measure; same controls, FE and clustering. The own
+  association is essentially unchanged (0.0357, 0.0413, 0.0487 vs. 0.0361, 0.0420,
+  0.0501 in Table 3), because a team's cultural similarity is uncorrelated with its opponent's
+  (correlation -0.001, +0.001 and -0.017). The
+  opponent's similarity enters negatively, as expected: p = 0.168 (nationality),
+  0.028 (language), 0.066 (linguistic proximity). It is not an exact mirror of
+  the own effect, because the top-100 singles and experience controls enter for the own team only.
 </p>
 <h3>4.2 Robustness across competing environments — Table 4: Results across playing surfaces</h3>
 <table>
